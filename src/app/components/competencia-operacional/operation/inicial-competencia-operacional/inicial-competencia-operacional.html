@@ -1,0 +1,47 @@
+<section class="container-operation-initial-three">
+  <img class="operation-initial-img" src="images/team-management.png" alt="Perfil" />
+  <span class="operation-initial-text-three"
+    >Visualize ou Selecione o Filtro das Competências!</span
+  >
+  <div class="operation-initial-data-three">
+    <mat-card
+      class="initial-totals-three"
+      appearance="outlined"
+      (click)="onFiltrarOperacao(filtroCompetenciaOperacional.TOTAIS.valor)"
+    >
+      <mat-card-header>
+        <div class="container-card-icon-three totals">
+          <mat-icon fontSet="material-symbols-outlined">List_Alt</mat-icon>
+        </div>
+        <mat-card-title>Total</mat-card-title>
+        <mat-card-subtitle>{{ contador()?.total }}</mat-card-subtitle>
+      </mat-card-header>
+    </mat-card>
+    <mat-card
+      class="initial-active-three"
+      appearance="outlined"
+      (click)="onFiltrarOperacao(filtroCompetenciaOperacional.ATIVOS.valor)"
+    >
+      <mat-card-header>
+        <div class="container-card-icon-three active">
+          <mat-icon fontSet="material-symbols-outlined">Verified</mat-icon>
+        </div>
+        <mat-card-title>Ativos</mat-card-title>
+        <mat-card-subtitle>{{ contador()?.ativos }}</mat-card-subtitle>
+      </mat-card-header>
+    </mat-card>
+    <mat-card
+      class="initial-deactive-three"
+      appearance="outlined"
+      (click)="onFiltrarOperacao(filtroCompetenciaOperacional.INATIVOS.valor)"
+    >
+      <mat-card-header>
+        <div class="container-card-icon-three deactive">
+          <mat-icon fontSet="material-symbols-outlined">Release_Alert</mat-icon>
+        </div>
+        <mat-card-title>Inativos</mat-card-title>
+        <mat-card-subtitle>{{ contador()?.inativos }}</mat-card-subtitle>
+      </mat-card-header>
+    </mat-card>
+  </div>
+</section>

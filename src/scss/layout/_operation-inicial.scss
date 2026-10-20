@@ -49,3 +49,142 @@ div.container-card-icon {
     background-color: var(--color-negative);
   }
 }
+
+/* ESTILIZAÇÃO APLICADO EM CONTAINER COM 4 CARDS */
+.container-operation-initial-three {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.operation-initial-text-three {
+  font-size: 2rem;
+}
+
+.operation-initial-data-three {
+  width: 100%;
+  display: flex;
+  gap: 10px;
+}
+
+mat-card.initial-totals-three {
+  border-color: var(--color-alert);
+}
+
+mat-card.initial-totals-three:hover {
+  background-color: var(--color-white-01);
+}
+
+mat-card.initial-active-three {
+  border-color: var(--color-positive);
+}
+
+mat-card.initial-active-three:hover {
+  background-color: var(--color-white-01);
+}
+
+mat-card.initial-deactive-three {
+  border-color: var(--color-negative);
+}
+
+mat-card.initial-deactive-three:hover {
+  background-color: var(--color-white-01);
+}
+
+div.container-card-icon-three {
+  width: 51px;
+  height: 51px;
+  order: -1;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-right: 10px;
+  border-radius: 50%;
+  padding: 10px;
+
+  &.totals {
+    background-color: var(--color-alert);
+  }
+
+  &.active {
+    background-color: var(--color-positive);
+  }
+
+  &.deactive {
+    background-color: var(--color-negative);
+  }
+}
+
+/* ESTILIZAÇÃO APLICADO EM CONTAINER COM 4 CARDS */
+.container-operation-initial-four {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.operation-initial-text-four {
+  font-size: 2rem;
+}
+
+.operation-initial-data-four {
+  width: 100%;
+  display: flex;
+  gap: 10px;
+}
+
+mat-card.initial-totals-four {
+  border-color: var(--color-orange);
+}
+mat-card.initial-totals-four:hover {
+  background-color: var(--color-white-01);
+}
+mat-card.initial-completed-four {
+  border-color: var(--color-green);
+}
+mat-card.initial-completed-four:hover {
+  background-color: var(--color-white-01);
+}
+mat-card.initial-cancel-four {
+  border-color: var(--color-red);
+}
+mat-card.initial-cancel-four:hover {
+  background-color: var(--color-white-01);
+}
+mat-card.initial-execution-four {
+  border-color: var(--color-purple);
+}
+mat-card.initial-execution-four:hover {
+  background-color: var(--color-white-01);
+}
+
+div.container-card-icon-four {
+  width: 45px;
+  height: 45px;
+  order: -1;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-right: 5px;
+  border-radius: 50%;
+  padding: 10px;
+
+  &.totals {
+    background-color: var(--color-orange);
+  }
+
+  &.completed {
+    background-color: var(--color-green);
+  }
+
+  &.execution {
+    background-color: var(--color-purple);
+  }
+
+  &.cancel {
+    background-color: var(--color-red);
+  }
+}

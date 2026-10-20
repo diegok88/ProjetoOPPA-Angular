@@ -1,0 +1,61 @@
+<div class="container-operation">
+  <section class="container-operation-header">
+    <h2 class="operacao-h2">Competência Operacional</h2>
+  </section>
+  <section class="container-operation-main">
+    <div class="container-operation-list">
+      <span>Lista de Colaboradores</span>
+      <app-list-competencia-operacional
+        [listar]="listar()"
+        (abrirRegistro)="mudarOperacao(operationMap.REGISTRO, $event)"
+      ></app-list-competencia-operacional>
+    </div>
+    <div class="container-operation-action">
+      @switch (operacaoEstado()) {
+        @case ('inicial') {
+          @if (contador(); as contagem) {
+            <app-inicial-competencia-operacional
+              [contador]="contagem"
+              (tipoFiltro)="mudarFiltro($event)"
+              (abrirFiltro)="mudarOperacao(operationMap.FILTRAR)"
+            ></app-inicial-competencia-operacional>
+          }
+        }
+        @case ('registro') {
+          <div class="container-operation-register">
+            <div class="container-operation-action-header">
+              <span
+                >Operações de Competência Operacional: {{ usuarioSelecionado()?.colaborador }}</span
+              >
+              <button mat-icon-button color="accent" (click)="mudarOperacao(operationMap.INICIAL)">
+                <mat-icon fontSet="material-symbols-outlined">arrow_circle_left</mat-icon>
+              </button>
+            </div>
+            @if (usuarioId(); as usuario) {
+              <app-form-competencia-operacional
+                [usuarioId]="usuario"
+                (onMudarOperacao)="mudarOperacao(operationMap.INICIAL)"
+              ></app-form-competencia-operacional>
+            }
+          </div>
+        }
+        @case ('filtrar') {
+          <section class="container-operation-signup">
+            <div class="container-operation-action-header">
+              <span>Filtrar a Competência Operacional: {{ filtroEstado() }}</span>
+              <img
+                class="container-operation-back"
+                src="icons/arrow_circle_left.png"
+                alt="Voltar"
+                (click)="mudarOperacao(operationMap.INICIAL)"
+              />
+            </div>
+            <app-filter-competencia-operacional
+              [tipoFiltro]="filtroEstado()"
+            ></app-filter-competencia-operacional>
+          </section>
+        }
+      }
+    </div>
+  </section>
+</div>

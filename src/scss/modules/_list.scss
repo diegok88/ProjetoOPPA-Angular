@@ -62,3 +62,23 @@
   min-height: 60px;
   padding: 8px 0;
 }
+
+/* CLASS DE AUMENTO DE TAMANHO DO CONTAINER DA LISTA, APLICADO:
+- info-penalidades
+*/
+.container-operation-list-large {
+  height: auto !important;
+  min-height: 0 !important;
+  width: 810px !important;
+  padding: 16px !important;
+
+  p {
+    white-space: pre-wrap;
+    height: auto;
+    width: auto;
+  }
+
+  p.list-data {
+    width: 650px;
+  }
+}

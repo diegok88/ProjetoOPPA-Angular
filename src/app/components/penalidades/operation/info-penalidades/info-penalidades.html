@@ -1,0 +1,50 @@
+<mat-list>
+  <mat-list-item>
+    <span matListItemTitle>
+      <p class="list-label">Código:</p>
+      <p class="list-data">{{ info().codigo }}</p>
+    </span>
+  </mat-list-item>
+
+  <mat-list-item>
+    <span matListItemTitle>
+      <p class="list-label">Status:</p>
+      <p class="list-data">{{ info().status ? 'Ativo' : 'Inativo' }}</p>
+    </span>
+  </mat-list-item>
+
+  <mat-list-item>
+    <span matListItemTitle>
+      <p class="list-label">Tipo de Penalidade:</p>
+      <p class="list-data">{{ exibirTipoPenalidade(info().tipoPenalidade) }}</p>
+    </span>
+  </mat-list-item>
+
+  <mat-list-item>
+    <span matListItemTitle>
+      <p class="list-label">Situação da Penalidade:</p>
+      <p class="list-data">{{ exibirSituacaoPenalidade(info().situacaoPenalidade) }}</p>
+    </span>
+  </mat-list-item>
+
+  <mat-list-item>
+    <span matListItemTitle>
+      <p class="list-label">Data Inicial:</p>
+      <p class="list-data">{{ info().dataInicial | date: 'dd/MM/yyyy' }}</p>
+    </span>
+  </mat-list-item>
+
+  <mat-list-item>
+    <span matListItemTitle>
+      <p class="list-label">Data Final:</p>
+      <p class="list-data">{{ info().dataFinal | date: 'dd/MM/yyyy' }}</p>
+    </span>
+  </mat-list-item>
+
+  <mat-list-item class="container-operation-list-large">
+    <span matListItemTitle>
+      <p class="list-label">Justificativa:</p>
+      <p class="list-data">{{ info().justificativa }}</p>
+    </span>
+  </mat-list-item>
+</mat-list>

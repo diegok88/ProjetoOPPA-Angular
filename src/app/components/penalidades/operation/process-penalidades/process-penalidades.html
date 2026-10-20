@@ -1,0 +1,15 @@
+@if (isFinalizado()) {
+  <app-bloqueado></app-bloqueado>
+} @else {
+  <form (ngSubmit)="executar($event)" class="container-operation-process">
+    <section class="container-operation-process-group">
+      <img class="operation-process-image" [src]="listaProcessoSignal()?.imagem" alt="Imagem" />
+      <span>{{ listaProcessoSignal()?.mensagem }} {{ identificar() }}?</span>
+    </section>
+    <section class="container-operation-forms-button">
+      <button matButton="outlined" type="submit">
+        {{ listaProcessoSignal()?.botao }}
+      </button>
+    </section>
+  </form>
+}

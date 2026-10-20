@@ -21,7 +21,6 @@ import { InfoSolucoes } from './operation/info-solucoes/info-solucoes';
 import { InicialSolucoes } from './operation/inicial-solucoes/inicial-solucoes';
 import { ProcessSolucoes } from './operation/process-solucoes/process-solucoes';
 import { ListSolucoes } from './operation/list-solucoes/list-solucoes';
-import { SolucoesForm, INICIALIZAR_SOLUCOES_FORMS } from '../../entities/solucoes.model';
 import { AtivosService } from '../../services/ativos.service';
 import { SubListSolucoes } from './operation/sub-list-solucoes/sub-list-solucoes';
 import { Auditoria } from '../auditoria/auditoria';

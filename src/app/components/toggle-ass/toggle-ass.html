@@ -1,0 +1,17 @@
+<div class="toggle-container">
+  @if (label) {
+    <span class="toggle-label">{{ label }}</span>
+  }
+
+  <mat-button-toggle-group
+    [value]="onRegistroAtual()"
+    (change)="onSelect($event.value)"
+    class="toggle-group"
+  >
+    @for (option of options; track option.value) {
+      <mat-button-toggle [value]="option.value">
+        {{ option.label }}
+      </mat-button-toggle>
+    }
+  </mat-button-toggle-group>
+</div>

@@ -21,6 +21,15 @@ export class GestorService {
   private contadorGestorSignal = signal<Contador | null>(null);
   public contadorGestor = this.contadorGestorSignal.asReadonly();
 
+  listar(query?: string): Observable<GestorModel[]> {
+    return this.http.get<GestorModel[]>(`${this.apiUrl}?${query}`).pipe(
+      tap((dados) => {
+        this.listarGestorSignal.set(dados);
+      }),
+      catchError((error) => throwError(() => error)),
+    );
+  }
+
   /* BUSCA O DADOS PARA A TABELA COM APENAS DADOS NECESSARIOS */
   listarTabela(): Observable<GestorModel[]> {
     return this.http.get<GestorModel[]>(`${this.apiUrl}/list`).pipe(

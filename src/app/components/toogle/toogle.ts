@@ -22,7 +22,7 @@ export class Toogle {
     { value: 'eliminar', label: 'Eliminar' },
     { value: 'auditoria', label: 'Auditoria' },
   ];
-  protected label: string = '';
+  protected label: string = ''; 
 
   public onRegistroAtual = input<RecordType | null>(null);
   public statusEntity = input<boolean>();

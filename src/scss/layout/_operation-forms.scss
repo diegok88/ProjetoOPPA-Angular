@@ -27,11 +27,21 @@
   flex-wrap: wrap;
   padding: 10px 0;
 }
+/* ESTILIZAÇÃO USADA SOMENTE EM FORMULARIOS COM POUCOS CAMPOS, APLICADOS: 
+- penalidades
+*/
+.container-operation-divisor {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  flex-direction: column;
+}
 
 .container-operation-forms-button {
   display: flex;
   justify-content: center;
   align-items: center;
+  gap: 20px;
 }
 
 .error-message {
@@ -59,7 +69,11 @@ button:disabled {
   opacity: 0.5;
 }
 
-/* ESTILIZAÇÃO APLICADA EM FORMULARIOS DE COMPETENCIA OPERACIONAL */
+/* ESTILIZAÇÃO APLICADA EM FORMULARIOS DE COMPETENCIA OPERACIONAL E SETORIAL */
+.container-registro-operation {
+  height: 100%;
+}
+
 .container-registro-forms {
   height: 83px;
 
@@ -68,6 +82,13 @@ button:disabled {
   justify-content: center;
 
   border-bottom: 2px solid var(--color-white);
+}
+
+.container-registro-table {
+  height: 100%;
+
+  display: flex;
+  justify-content: center;
 }
 
 .container-empty-section {

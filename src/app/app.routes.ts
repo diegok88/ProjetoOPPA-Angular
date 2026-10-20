@@ -19,20 +19,79 @@ export const routes: Routes = [
         path: 'principal',
         loadComponent: () => import('./components/principal/principal').then((p) => p.Principal),
         canActivate: [roleGuard],
-        data: { roles: [ROLES_MAP.ASN1, ROLES_MAP.ADN1, ROLES_MAP.GEN1] },
+        data: { roles: [ROLES_MAP.ASN1, ROLES_MAP.ADN1] },
       },
       {
         path: 'usuario',
         loadComponent: () => import('./components/usuario/usuario').then((u) => u.Usuario),
         canActivate: [roleGuard],
-        data: { roles: [ROLES_MAP.ASN1, ROLES_MAP.ADN1, ROLES_MAP.GEN1] },
+        data: { roles: [ROLES_MAP.ASN1, ROLES_MAP.ADN1] },
       },
+      {
+        path: 'competencia-operacional',
+        loadComponent: () =>
+          import('./components/competencia-operacional/competencia-operacional').then(
+            (c) => c.CompetenciaOperacional,
+          ),
+        canActivate: [roleGuard],
+        data: { roles: [ROLES_MAP.ASN1, ROLES_MAP.ADN1] },
+      },
+      {
+        path: 'dispensas',
+        loadComponent: () => import('./components/dispensas/dispensas').then((d) => d.Dispensas),
+        canActivate: [roleGuard],
+        data: { roles: [ROLES_MAP.ASN1, ROLES_MAP.ADN1] },
+      },
+      {
+        path: 'penalidades',
+        loadComponent: () =>
+          import('./components/penalidades/penalidades').then((p) => p.Penalidades),
+        canActivate: [roleGuard],
+        data: { roles: [ROLES_MAP.ASN1, ROLES_MAP.ADN1] },
+      },
+      //  ASSISTENCIA
       {
         path: 'perfil',
         loadComponent: () => import('./components/perfil/perfil').then((p) => p.Perfil),
         canActivate: [roleGuard],
         data: { roles: [ROLES_MAP.ASN1] },
       },
+      {
+        path: 'registros',
+        loadComponent: () => import('./components/registros/registros').then((r) => r.Registros),
+        canActivate: [roleGuard],
+        data: { roles: [ROLES_MAP.ASN1, ROLES_MAP.ADN1] },
+        children: [
+          {
+            path: 'dispensas-registros',
+            loadComponent: () =>
+              import(
+                './components/registros/components/dispensas-registros/dispensas-registros'
+              ).then((r) => r.DispensasRegistros),
+            canActivate: [roleGuard],
+            data: { roles: [ROLES_MAP.ASN1, ROLES_MAP.ADN1] },
+          },
+          {
+            path: 'penalidades-registros',
+            loadComponent: () =>
+              import(
+                './components/registros/components/penalidades-registros/penalidades-registros'
+              ).then((p) => p.PenalidadesRegistros),
+            canActivate: [roleGuard],
+            data: { roles: [ROLES_MAP.ASN1, ROLES_MAP.ADN1] },
+          },
+          {
+            path: 'usuarios-registros',
+            loadComponent: () =>
+              import(
+                './components/registros/components/usuarios-registros/usuarios-registros'
+              ).then((u) => u.UsuariosRegistros),
+            canActivate: [roleGuard],
+            data: { roles: [ROLES_MAP.ASN1, ROLES_MAP.ADN1] },
+          },
+        ],
+      },
+      //  EMPRESA
       {
         path: 'empresa',
         loadComponent: () => import('./components/empresa/empresa').then((e) => e.Empresa),
@@ -117,6 +176,3 @@ export const routes: Routes = [
   { path: '', redirectTo: '/login-user', pathMatch: 'full' },
   { path: '**', redirectTo: '/login-user' },
 ];
-/*
-    
-*/

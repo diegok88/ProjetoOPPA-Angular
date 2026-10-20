@@ -1,10 +1,10 @@
 <div class="container-operation">
   <section class="container-operation-header">
-    <h2 class="operacao-h2">Usuário</h2>
+    <h2 class="operacao-h2">Colaboradores</h2>
   </section>
   <section class="container-operation-main">
     <div class="container-operation-list">
-      <span>Lista de Usuários</span>
+      <span>Lista de Colaboradores</span>
       <app-list-usuario
         [listar]="listar()"
         (abrirRegistro)="mudarOperacao(operationMap.REGISTRO, $event)"
@@ -23,7 +23,7 @@
         @case ('cadastrar') {
           <section class="container-operation-signup">
             <div class="container-operation-action-header">
-              <span>Cadastrar Usuário</span>
+              <span>Cadastrar Colaborador</span>
               <button mat-icon-button color="accent" (click)="mudarOperacao(operationMap.INICIAL)">
                 <mat-icon fontSet="material-symbols-outlined">arrow_circle_left</mat-icon>
               </button>
@@ -51,7 +51,7 @@
                 @case ('informacao') {
                   <div class="container-operation-register">
                     <div class="container-operation-action-header">
-                      <span>Dados do Usuário</span>
+                      <span>Dados do Colaborador</span>
                       <button
                         mat-icon-button
                         color="accent"
@@ -68,7 +68,7 @@
                 @case ('atualizar') {
                   <div class="container-operation-register">
                     <div class="container-operation-action-header">
-                      <span>Atualizar o Usuário</span>
+                      <span>Atualizar o Colaborador</span>
                       <button
                         mat-icon-button
                         color="accent"
@@ -90,7 +90,7 @@
                 @case ('ativar') {
                   <div class="container-operation-register">
                     <div class="container-operation-action-header">
-                      <span>Ativar o Usuário</span>
+                      <span>Ativar o Colaborador</span>
                       <button
                         mat-icon-button
                         color="accent"
@@ -112,7 +112,7 @@
                 @case ('status') {
                   <div class="container-operation-register">
                     <div class="container-operation-action-header">
-                      <span>Inativar o Usuário</span>
+                      <span>Inativar o Colaborador</span>
                       <button
                         mat-icon-button
                         color="accent"
@@ -134,7 +134,7 @@
                 @case ('eliminar') {
                   <div class="container-operation-register">
                     <div class="container-operation-action-header">
-                      <span>Eliminar o Usuário</span>
+                      <span>Eliminar o Colaborador</span>
                       <button
                         mat-icon-button
                         color="accent"
@@ -156,7 +156,7 @@
                 @case ('auditoria') {
                   <div class="container-operation-register">
                     <div class="container-operation-action-header">
-                      <span>Auditoria do Usuário</span>
+                      <span>Auditoria do Colaborador</span>
                       <button
                         mat-icon-button
                         color="accent"
@@ -165,7 +165,7 @@
                         <mat-icon fontSet="material-symbols-outlined">arrow_circle_left</mat-icon>
                       </button>
                     </div>
-                    <app-audit-usuario [listarAuditoria]="listarAuditoria()"></app-audit-usuario>
+                    <app-auditoria [listarAuditoria]="listarAuditoria()"></app-auditoria>
                   </div>
                 }
               }

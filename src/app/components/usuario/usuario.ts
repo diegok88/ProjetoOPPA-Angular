@@ -22,6 +22,8 @@ import { Toogle } from '../toogle/toogle';
 import { MatButtonModule } from '@angular/material/button';
 import { MatListModule } from '@angular/material/list';
 import { GestorService } from '../../services/gestor.service';
+import { Auditoria } from '../auditoria/auditoria';
+import { firstValueFrom } from 'rxjs';
 
 @Component({
   selector: 'app-usuario',
@@ -30,7 +32,7 @@ import { GestorService } from '../../services/gestor.service';
     MatIconModule,
     MatButtonModule,
     MatListModule,
-    AuditUsuario,
+    Auditoria,
     FormUsuario,
     InfoUsuario,
     InicialUsuario,
@@ -67,7 +69,7 @@ export class Usuario implements OnInit, OnDestroy {
 
   /* CICLO DE VIDA PARA INICIALIZAR A LISTA */
   ngOnInit(): void {
-    this.carregarUsuarios().subscribe();
+    this.carregarGestor().subscribe();
     this.carregarContador().subscribe();
   }
 
@@ -80,8 +82,10 @@ export class Usuario implements OnInit, OnDestroy {
   /* SIGNAL PARA AUTORIZAR OPERAÇÃO DE ACORDO COM  O PERFIL - verificar a aplicabilidade */
 
   /* FUNÇÃO DE CARREGAMENTO DE LISTA */
-  protected carregarUsuarios() {
-    return this.gestorService.listarTabela();
+  private carregarGestor() {
+    const incluir = 'colaborador_parcial';
+    const query = `incluir=${incluir}&gestor=${true}`;
+    return this.gestorService.listar(query);
   }
 
   /* FUNÇÃO DE CARREGAMENTO DE CONTADOR */
@@ -90,7 +94,7 @@ export class Usuario implements OnInit, OnDestroy {
   }
 
   /* FUNÇÃO DE CARREGAMENTO O DADO SELECIONADO */
-  protected carregarDado(id: string) {
+  protected carregarDados(id: string) {
     return this.usuarioService.buscar(id);
   }
 
@@ -100,15 +104,21 @@ export class Usuario implements OnInit, OnDestroy {
   }
 
   /* FUNÇÃO DE MUDANÇA DE OPERAÇÃO */
-  protected mudarOperacao(operacao: OperationType, item?: string): void {
-    if (!operacao) this.operacaoEstado.set(OperationMap.INICIAL);
+  protected async mudarOperacao(operacao: OperationType, item?: string): Promise<void> {
+    if (!operacao || operacao === OperationMap.INICIAL) {
+      this.carregarGestor().subscribe();
+      this.carregarContador().subscribe();
+      this.operacaoEstado.set(OperationMap.INICIAL);
+    }
     if (operacao === OperationMap.REGISTRO) {
+      if (item) {
+        await this.carregarRegistro(item);
+      } else this.operacaoEstado.set(OperationMap.INICIAL);
       this.mudarRegistro(RecordMap.INFORMACAO);
-      if (item) this.carregarRegistro(item);
-      else this.operacaoEstado.set(OperationMap.INICIAL);
     }
     this.operacaoEstado.set(operacao);
   }
+
   /* FUNÇÃO DE MUDANÇA DE REGISTRO */
   protected mudarRegistro(registro: RecordType): void {
     if (registro === RecordMap.ATUALIZAR) {
@@ -130,14 +140,11 @@ export class Usuario implements OnInit, OnDestroy {
   }
 
   /* FUNÇÃO DE CARREGAMENTO DE INFORMAÇÕES PARA AUDITORIA E REGISTRO */
-  private carregarRegistro(id: string): void {
-    this.carregarDado(id).subscribe({
-      next: (dado) => {
-        if (dado) {
-          const field: string = 'registroId';
-          this.carregarAuditoria(field, id).subscribe();
-        }
-      },
-    });
+  private async carregarRegistro(id: string): Promise<void> {
+    const dado = await firstValueFrom(this.carregarDados(id)).catch(() => null);
+    if (dado) {
+      const field: string = 'registroId';
+      await firstValueFrom(this.carregarAuditoria(field, id)).catch(() => null);
+    }
   }
 }

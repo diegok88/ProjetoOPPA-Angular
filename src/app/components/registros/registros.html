@@ -1,0 +1,41 @@
+<div class="container-operation">
+  <section class="container-operation-header">
+    <h2 class="operacao-h2">
+      Registros
+      @if (registroAtual()) {
+        <span class="operacao-h2-sub"> / {{ registroAtual() }}</span>
+      }
+    </h2>
+    <img
+      class="container-operation-back"
+      src="icons/arrow_circle_left.png"
+      alt="Voltar"
+      [routerLink]="['/dashboard-user/registros']"
+      (click)="identificacaoRegistro('')"
+    />
+  </section>
+
+  <section class=".container-operation-register-main">
+    @if (isIndex()) {
+      <section class="container-operation-card-register">
+        @for (card of cards; track card.path) {
+          <mat-card
+            class="card-register {{ card.color }}"
+            appearance="outlined"
+            [routerLink]="card.path"
+            (click)="identificacaoRegistro(card.label)"
+          >
+            <mat-card-header>
+              <div class="container-card-icon-register {{ card.color }}">
+                <mat-icon fontSet="material-symbols-outlined">{{ card.icon }}</mat-icon>
+              </div>
+              <mat-card-title></mat-card-title>
+              <mat-card-subtitle>{{ card.label }}</mat-card-subtitle>
+            </mat-card-header>
+          </mat-card>
+        }
+      </section>
+    }
+    <router-outlet></router-outlet>
+  </section>
+</div>

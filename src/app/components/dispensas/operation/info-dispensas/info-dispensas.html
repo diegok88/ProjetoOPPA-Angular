@@ -1,0 +1,43 @@
+<mat-list>
+  <mat-list-item>
+    <span matListItemTitle>
+      <p class="list-label">Código:</p>
+      <p class="list-data">{{ info().codigo }}</p>
+    </span>
+  </mat-list-item>
+
+  <mat-list-item>
+    <span matListItemTitle>
+      <p class="list-label">Status:</p>
+      <p class="list-data">{{ info().status ? 'Ativo' : 'Inativo' }}</p>
+    </span>
+  </mat-list-item>
+
+  <mat-list-item>
+    <span matListItemTitle>
+      <p class="list-label">Tipo de Dispensa:</p>
+      <p class="list-data">{{ exibirTipoDispensa(info().tipoDispensa) }}</p>
+    </span>
+  </mat-list-item>
+
+  <mat-list-item>
+    <span matListItemTitle>
+      <p class="list-label">Situação da Dispensa:</p>
+      <p class="list-data">{{ exibirSituacaoDispensa(info().situacaoDispensa) }}</p>
+    </span>
+  </mat-list-item>
+
+  <mat-list-item>
+    <span matListItemTitle>
+      <p class="list-label">Data Inicial:</p>
+      <p class="list-data">{{ info().dataInicial | date: 'dd/MM/yyyy' }}</p>
+    </span>
+  </mat-list-item>
+
+  <mat-list-item>
+    <span matListItemTitle>
+      <p class="list-label">Data Final:</p>
+      <p class="list-data">{{ info().dataFinal | date: 'dd/MM/yyyy' }}</p>
+    </span>
+  </mat-list-item>
+</mat-list>

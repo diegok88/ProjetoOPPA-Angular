@@ -42,3 +42,9 @@ export const FINALIZAR_ERRO_ACT: DialogoFinalizarData = {
   titulo: 'Erro!',
   mensagem: 'Registro está ativo, verifique!.',
 };
+
+export const FINALIZAR_ALERTA: DialogoFinalizarData = {
+  icone: '/icons/error_84.png',
+  titulo: 'Alerta!',
+  mensagem: 'Operação possui registros cadastrados, verifique!.',
+};

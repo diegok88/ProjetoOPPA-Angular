@@ -43,7 +43,7 @@ export class AtivosService {
   }
 
   listar(query?: string): Observable<AtivosModel[]> {
-    return this.http.get<AtivosModel[]>(`${this.apiUrl}?${query}`).pipe(
+    return this.http.get<AtivosModel[]>(`${this.apiUrl}?${query}`).pipe( 
       tap((dados) => {
         this.listarAtivosSignal.set(dados);
       }),

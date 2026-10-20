@@ -7,7 +7,7 @@ export interface DialogoConfirmarData<T = any> {
   acao: () => Promise<T> | import('rxjs').Observable<T>;
 }
 
-export const CONFIRMAR_CADASTRAR = { 
+export const CONFIRMAR_CADASTRAR = {
   icone: '/icons/add_circle_84.png',
   titulo: 'Novo',
   mensagem: 'Deseja confirmar o cadastro',
@@ -17,6 +17,18 @@ export const CONFIRMAR_ATUALIZAR = {
   icone: '/icons/add_circle_84.png',
   titulo: 'Atualizar',
   mensagem: 'Deseja confirmar a atualização',
+};
+
+export const CONFIRMAR_CANCELAMENTO = {
+  icone: '/icons/add_circle_84.png',
+  titulo: 'Cancelar',
+  mensagem: 'Deseja confirmar o cancelamento',
+};
+
+export const CONFIRMAR_EXECUCAO = {
+  icone: '/icons/add_circle_84.png',
+  titulo: 'Executar',
+  mensagem: 'Deseja confirmar a execução novamente',
 };
 
 export const CONFIRMAR_ATIVAR = {

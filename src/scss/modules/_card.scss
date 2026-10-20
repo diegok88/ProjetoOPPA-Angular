@@ -7,7 +7,7 @@
       outlined-outline-width: 2px,
       title-text-font: var(--font-primary),
       title-text-tracking: 1px,
-      title-text-size: 16px,
+      title-text-size: 14px,
       title-text-weight: 600,
       subtitle-text-font: var(--font-primary),
       subtitle-text-size: 18px,
@@ -38,4 +38,51 @@
 
 .mat-mdc-card-title {
   margin-bottom: 15px !important;
+}
+
+.mat-mdc-card-header-text {
+  width: 150px;
+}
+
+/* ESTILIZAÇÃO APLICADO EM CONTAINER COM 3 CARDS */
+.mat-mdc-card-outlined.initial-totals-three,
+.mat-mdc-card-outlined.initial-active-three,
+.mat-mdc-card-outlined.initial-deactive-three {
+  width: 230px !important;
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px !important;
+  cursor: pointer;
+
+  .mat-mdc-card-header-text {
+    width: 100px;
+  }
+
+  .mat-mdc-card-title {
+    margin-bottom: 10px !important;
+  }
+}
+
+/* ESTILIZAÇÃO APLICADO EM CONTAINER COM 4 CARDS */
+.mat-mdc-card-outlined.initial-totals-four,
+.mat-mdc-card-outlined.initial-completed-four,
+.mat-mdc-card-outlined.initial-execution-four,
+.mat-mdc-card-outlined.initial-cancel-four {
+  width: 185px !important;
+  height: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px !important;
+  cursor: pointer;
+
+  .mat-mdc-card-header-text {
+    width: 100px;
+  }
+
+  .mat-mdc-card-title {
+    margin-bottom: 10px !important;
+  }
 }

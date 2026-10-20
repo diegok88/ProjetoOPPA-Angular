@@ -10,17 +10,45 @@ export class MenuItemService {
   private auth = inject(AuthService);
 
   private listaMenu: MenuItem[] = [
+    // Princial acessado por todos
     {
       rotulo: 'Principal',
       icone: 'icons/home.png',
       caminho: 'principal',
-      papeis: [ROLES_MAP.ASN1, ROLES_MAP.ADN1, ROLES_MAP.GEN1],
+      papeis: [ROLES_MAP.ASN1, ROLES_MAP.ADN1, ROLES_MAP.GER1, ROLES_MAP.SUP1],
     },
+    // Gestão acessado pela assistencia e administrador
     {
       rotulo: 'Gestão',
       icone: 'icons/group.png',
       chave: 'gestao',
       papeis: [ROLES_MAP.ASN1, ROLES_MAP.ADN1],
+      children: [
+        { rotulo: 'Colaboradores', icone: 'icons/badge.png', caminho: 'usuario' },
+        {
+          rotulo: 'Alocações',
+          icone: 'icons/swap_horizontal_circle.png',
+          caminho: 'gestao/alocacoes',
+        },
+        {
+          rotulo: 'Competência Operacional',
+          icone: 'icons/swap_horizontal_circle.png',
+          caminho: 'competencia-operacional',
+        },
+        {
+          rotulo: 'Dispensas',
+          icone: 'icons/calendar_add_on.png',
+          caminho: 'dispensas',
+        },
+        { rotulo: 'Penalidades', icone: 'icons/dangerous.png', caminho: 'penalidades' },
+      ],
+    },
+    // Gestão acessado pela gerencia
+    {
+      rotulo: 'Gestão',
+      icone: 'icons/group.png',
+      chave: 'gestao',
+      papeis: [ROLES_MAP.GER1],
       children: [
         { rotulo: 'Usuários', icone: 'icons/badge.png', caminho: 'usuario' },
         {
@@ -36,27 +64,7 @@ export class MenuItemService {
         { rotulo: 'Penalidades', icone: 'icons/dangerous.png', caminho: 'gestao/penalidades' },
       ],
     },
-    // Modelo como classificação de opções
-    {
-      rotulo: 'Gestão',
-      icone: 'icons/group.png',
-      chave: 'gestao',
-      papeis: [ROLES_MAP.GEN1],
-      children: [
-        { rotulo: 'Usuários', icone: 'icons/badge.png', caminho: 'usuario' },
-        {
-          rotulo: 'Alocações',
-          icone: 'icons/swap_horizontal_circle.png',
-          caminho: 'gestao/alocacoes',
-        },
-        {
-          rotulo: 'Dispensas',
-          icone: 'icons/calendar_add_on.png',
-          caminho: 'gestao/dispensas',
-        },
-        //{ rotulo: 'Penalidades', icone: 'icons/dangerous.png', caminho: 'gestao/penalidades' },
-      ],
-    },
+    // Acessado somente pela assistencia
     {
       rotulo: 'Assistência',
       icone: 'icons/add_box.png',
@@ -64,19 +72,16 @@ export class MenuItemService {
       papeis: [ROLES_MAP.ASN1],
       children: [
         { rotulo: 'Perfil', icone: 'icons/assignment_ind.png', caminho: 'perfil' },
-        { rotulo: 'Penalidades', icone: 'icons/dangerous.png', caminho: 'assistencia/penalidades' },
-        {
-          rotulo: 'Dispensas',
-          icone: 'icons/calendar_add_on.png',
-          caminho: 'assistencia/dispensas',
-        },
-        { rotulo: 'Jornadas', icone: 'icons/schedule.png', caminho: 'assistencia/jornadas' },
-        {
-          rotulo: 'Estados de Jornadas',
-          icone: 'icons/search_activity.png',
-          caminho: 'assistencia/estados-jornadas',
-        },
+        { rotulo: 'Registros', icone: 'icons/dvr.png', caminho: 'registros' },
       ],
+    },
+    // Acessado somente pelo administrador
+    {
+      rotulo: 'Administrador',
+      icone: 'icons/add_box.png',
+      chave: 'administrador',
+      papeis: [ROLES_MAP.ADN1],
+      children: [{ rotulo: 'Registros', icone: 'icons/dvr.png', caminho: 'registros' }],
     },
     {
       rotulo: 'Solicitações',

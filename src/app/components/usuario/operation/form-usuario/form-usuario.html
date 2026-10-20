@@ -51,6 +51,29 @@
         </mat-hint>
       </mat-form-field>
 
+      <!-- SELECT DO PERFIL -->
+      <mat-form-field appearance="outline">
+        <mat-label>Perfil</mat-label>
+        <mat-select
+          name="perfilId"
+          placeholder="Selecione o perfil"
+          [ngModel]="getField('perfilId')"
+          (ngModelChange)="setField('perfilId', $event)"
+          (openedChange)="!$event && onBlur('perfilId')"
+        >
+          @for (opcao of perfilOptions(); track opcao.value) {
+            <mat-option [value]="opcao.value">{{ opcao.viewValue }}</mat-option>
+          }
+        </mat-select>
+        <mat-hint>
+          @if (obterErro('perfilId')) {
+            <span class="error-message" [class.show]="!!obterErro('perfilId')">{{
+              obterErro('perfilId')
+            }}</span>
+          }
+        </mat-hint>
+      </mat-form-field>
+
       <!-- INPUT DE CALENDARIO -->
       <mat-form-field appearance="outline">
         <mat-label>Data de nascimento</mat-label>
@@ -134,7 +157,7 @@
         <mat-datepicker touchUi #pickerAdmissao></mat-datepicker>
       </mat-form-field>
 
-      <!-- SELECT DO PERFIL, EMPRESA, ESCALA E TURNO -->
+      <!-- SELECT DA EMPRESA, ESCALA E TURNO -->
       <mat-form-field appearance="outline">
         <mat-label>Escala</mat-label>
         <mat-select
@@ -202,28 +225,6 @@
           </mat-hint>
         </mat-form-field>
       }
-
-      <mat-form-field appearance="outline">
-        <mat-label>Perfil</mat-label>
-        <mat-select
-          name="perfilId"
-          placeholder="Selecione o perfil"
-          [ngModel]="getField('perfilId')"
-          (ngModelChange)="setField('perfilId', $event)"
-          (openedChange)="!$event && onBlur('perfilId')"
-        >
-          @for (opcao of perfilOptions(); track opcao.value) {
-            <mat-option [value]="opcao.value">{{ opcao.viewValue }}</mat-option>
-          }
-        </mat-select>
-        <mat-hint>
-          @if (obterErro('perfilId')) {
-            <span class="error-message" [class.show]="!!obterErro('perfilId')">{{
-              obterErro('perfilId')
-            }}</span>
-          }
-        </mat-hint>
-      </mat-form-field>
     </section>
     <section class="container-operation-forms-button">
       @if (isAtualizar()) {

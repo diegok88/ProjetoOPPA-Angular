@@ -225,15 +225,6 @@ export class FormUsuario {
     );
   });
 
-  /* SIGNALS INDIVIDUAIS PARA CADA CAMPO */
-  protected nomeError = computed(() => this.erros()['nome']);
-  protected dataNascimentoError = computed(() => this.erros()['dataNascimento']);
-  protected dataAdmissaoError = computed(() => this.erros()['dataAdmissao']);
-  protected perfilIdError = computed(() => this.erros()['perfilId']);
-  protected turnoError = computed(() => this.erros()['turno']);
-  protected escalaError = computed(() => this.erros()['escala']);
-  protected empresaIdError = computed(() => this.erros()['empresaId']);
-
   /* FUNÇÃO QUE RETORNA O ERRO DE ACORDO COM OS ESPECIFICADOS NO MODEL */
   protected obterErro(campo: UsuarioType): string {
     return getErrorUsuarioMessage(this.erros()[campo] ?? null);
@@ -424,16 +415,6 @@ export class FormUsuario {
     return { ...INICIALIZAR_USUARIO_FORMS(), ...fieldsFormat } as UsuarioForm;
   }
 
-  /* FUNÇÃO DE CARREGAMENTO A CADA SERVIÇO CONCLUIDO */
-  protected carregarTodos() {
-    return this.gestorService.listarTabela();
-  }
-
-  /* FUNÇÃO DE CARREGAMENTO DO CONATDOR A CADA SERVIÇO CONCLUIDO */
-  protected carregarContador() {
-    return this.gestorService.counter();
-  }
-
   /* FUNÇÃO DE CADASTRO E ATUALIZAR */
   protected executar(event: Event): void {
     event.preventDefault();
@@ -444,7 +425,7 @@ export class FormUsuario {
     if (!this.isFormValid() && !this.isAtualizar()) {
       this.finalizarService.finalizar({
         ...FINALIZAR_ERRO_FORM,
-        operacao: 'Cadastro do usuário',
+        operacao: 'Cadastro do colaborador',
         dados: this.usuarioModel().nome.toLocaleUpperCase(),
       });
       return;
@@ -453,7 +434,7 @@ export class FormUsuario {
     if (!this.touchedSubmitted()) {
       this.finalizarService.finalizar({
         ...FINALIZAR_ERRO_ALT,
-        operacao: 'Atualização do usuário',
+        operacao: 'Atualização do colaboradors',
         dados: this.usuarioModel().nome.toLocaleUpperCase(),
       });
       return;
@@ -466,7 +447,7 @@ export class FormUsuario {
       this.confirmarService
         .confirmar({
           ...CONFIRMAR_CADASTRAR,
-          entidade: 'empresa',
+          entidade: 'colaborador',
           dados: usuario.nome.toUpperCase(),
           acao: () => this.usuarioService.cadastrar(usuario),
         })
@@ -475,24 +456,22 @@ export class FormUsuario {
           if (confirmado === 'finalizado') {
             this.resetForm();
             this.onMudarOperacao.emit(OperationMap.INICIAL);
-            this.carregarTodos().subscribe();
-            this.carregarContador().subscribe();
             this.finalizarService.finalizar({
               ...FINALIZAR_SUCESSO,
-              operacao: 'Cadastro do empresa',
+              operacao: 'Cadastro do colaborador',
               dados: usuario.nome.toUpperCase(),
             });
           } else if (confirmado === 'erro') {
             this.finalizarService.finalizar({
               ...FINALIZAR_ERRO,
-              operacao: 'Cadastro do empresa',
+              operacao: 'Cadastro do colaborador',
               dados: usuario.nome.toUpperCase(),
               erros: this.finalizarService.ultimosErros(),
             });
           } else {
             this.finalizarService.finalizar({
               ...FINALIZAR_CANCELAR,
-              operacao: 'Cadastro do empresa',
+              operacao: 'Cadastro do colaborador',
               dados: usuario.nome.toUpperCase(),
             });
           }
@@ -502,7 +481,7 @@ export class FormUsuario {
       this.confirmarService
         .confirmar({
           ...CONFIRMAR_ATUALIZAR,
-          entidade: 'empresa',
+          entidade: 'colaborador',
           dados: usuario.nome.toUpperCase(),
           acao: () => this.usuarioService.atualizar(id!, usuario),
         })
@@ -510,24 +489,22 @@ export class FormUsuario {
           if (confirmado === 'finalizado') {
             this.resetForm();
             this.onMudarOperacao.emit(OperationMap.REGISTRO);
-            this.carregarTodos().subscribe();
-
             this.finalizarService.finalizar({
               ...FINALIZAR_SUCESSO,
-              operacao: 'Atualização do empresa',
+              operacao: 'Atualização do colaborador',
               dados: usuario.nome.toUpperCase(),
             });
           } else if (confirmado === 'erro') {
             this.finalizarService.finalizar({
               ...FINALIZAR_ERRO,
-              operacao: 'Atualização do empresa',
+              operacao: 'Atualização do colaborador',
               dados: usuario.nome.toUpperCase(),
               erros: this.finalizarService.ultimosErros(),
             });
           } else {
             this.finalizarService.finalizar({
               ...FINALIZAR_CANCELAR,
-              operacao: 'Atualização do empresa',
+              operacao: 'Atualização do colaborador',
               dados: usuario.nome.toUpperCase(),
             });
           }

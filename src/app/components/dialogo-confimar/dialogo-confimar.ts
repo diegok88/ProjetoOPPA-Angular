@@ -25,7 +25,7 @@ export class DialogoConfimar {
   async onConfirmar() {
     this.carregando.set(true);
     this.errosSignal.set([]);
-    this.finalizarService.limparErros();
+    this.finalizarService.limparErros(); 
 
     try {
       const acaoFn = this.data.acao();

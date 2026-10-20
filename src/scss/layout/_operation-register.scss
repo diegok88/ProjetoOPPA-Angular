@@ -1,0 +1,78 @@
+app-dispensas-registros {
+  width: 100%;
+}
+
+.container-operation-register-main {
+  height: 100%;
+  width: 100%;
+
+  display: flex;
+  box-sizing: border-box;
+}
+
+.container-operation-main-register {
+  height: 100%;
+  width: 100%;
+
+  display: flex;
+  gap: 10px;
+  box-sizing: border-box;
+}
+
+.container-operation-card-register {
+  height: 100%;
+  width: 100%;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+
+  border: 2px solid var(--color-white);
+  border-radius: 10px;
+
+  gap: 10px;
+}
+
+mat-card.card-register {
+  cursor: pointer;
+
+  &.red {
+    border-color: var(--color-red);
+  }
+  &.orange {
+    border-color: var(--color-orange);
+  }
+  &.green {
+    border-color: var(--color-green);
+  }
+}
+
+mat-card.card-register:hover {
+  background-color: var(--color-white-01);
+}
+
+.container-card-icon-register {
+  width: 50px;
+  height: 50px;
+  order: -1;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-right: 5px;
+  border-radius: 50%;
+  padding: 10px;
+
+  &.red {
+    background-color: var(--color-red);
+  }
+
+  &.orange {
+    background-color: var(--color-orange);
+  }
+
+  &.green {
+    background-color: var(--color-green);
+  }
+}

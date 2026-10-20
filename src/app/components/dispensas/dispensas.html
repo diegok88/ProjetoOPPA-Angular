@@ -1,0 +1,213 @@
+<div class="container-operation">
+  <section class="container-operation-header">
+    <h2 class="operacao-h2">Dispensas</h2>
+  </section>
+  <section class="container-operation-main">
+    <div class="container-operation-list">
+      <span>Lista de Colaboradores</span>
+      <app-list-dispensas
+        [listar]="listarGestor()"
+        (abrirRegistro)="mudarOperacao(operationMap.SUB_LISTA, $event)"
+      ></app-list-dispensas>
+    </div>
+    <div class="container-operation-action">
+      @switch (operacaoEstado()) {
+        @case ('inicial') {
+          @if (contador(); as contagem) {
+            <app-inicial-dispensas
+              [contador]="contagem"
+              (tipoFiltro)="mudarFiltro($event)"
+              (abrirFiltro)="mudarOperacao(operationMap.FILTRAR)"
+            ></app-inicial-dispensas>
+          }
+        }
+        @case ('sub-lista') {
+          <section class="container-operation-signup">
+            <div class="container-operation-action-header">
+              <span
+                >Lista de Dispensas do Colaborador: {{ usuarioSelecionado()?.colaborador }}</span
+              >
+              <img
+                class="container-operation-back"
+                src="icons/arrow_circle_left.png"
+                alt="Voltar"
+                (click)="mudarOperacao(operationMap.INICIAL)"
+              />
+            </div>
+            <app-sub-list-dispensas
+              [listar]="listar()"
+              (abrirRegistro)="mudarOperacao(operationMap.REGISTRO, $event)"
+            ></app-sub-list-dispensas>
+            <button
+              matButton="outlined"
+              class="operacao-button"
+              (click)="mudarOperacao(operationMap.CADASTRAR)"
+            >
+              Cadastrar Dispensas
+            </button>
+          </section>
+        }
+        @case ('cadastrar') {
+          <section class="container-operation-signup">
+            <div class="container-operation-action-header">
+              <span
+                >Cadastrar Dispensas do Colaborador: {{ usuarioSelecionado()?.colaborador }}</span
+              >
+              <img
+                class="container-operation-back"
+                src="icons/arrow_circle_left.png"
+                alt="Voltar"
+                (click)="mudarOperacao(operationMap.SUB_LISTA)"
+              />
+            </div>
+            @if (itemAtivo(); as ativo) {
+              <app-form-dispensas
+                [operacaoAtual]="operacaoEstado()"
+                [registroAtual]="registroEstado()"
+                [colaborador]="ativo"
+                (onMudarOperacao)="mudarOperacao(operationMap.SUB_LISTA, ativo)"
+              ></app-form-dispensas>
+            }
+          </section>
+        }
+        @case ('filtrar') {
+          <section class="container-operation-signup">
+            <div class="container-operation-action-header">
+              <span>Filtrar Dispensas: {{ exibirFiltroDispensa(filtroEstado()) }}</span>
+              <img
+                class="container-operation-back"
+                src="icons/arrow_circle_left.png"
+                alt="Voltar"
+                (click)="mudarOperacao(operationMap.INICIAL)"
+              />
+            </div>
+            <app-filter-dispensas
+              [tipoFiltro]="filtroEstado()"
+              (abrirRegistro)="mudarOperacao(operationMap.REGISTRO, $event)"
+            ></app-filter-dispensas>
+          </section>
+        }
+        @case ('registro') {
+          <section class="container-operation-register">
+            <div class="container-operation-register-toggle">
+              @if (buscar(); as dado) {
+                <app-toggle-register
+                  [onRegistroAtual]="registroEstado()"
+                  (onMudarRegistro)="mudarRegistro($event)"
+                ></app-toggle-register>
+              }
+            </div>
+            <div class="container-operation-separated">
+              @switch (registroEstado()) {
+                @case ('informacao') {
+                  <div class="container-operation-register">
+                    <div class="container-operation-action-header">
+                      <span
+                        >Dados da Dispensa do Colaborador:
+                        {{ usuarioSelecionado()?.colaborador }}</span
+                      >
+                      <button
+                        mat-icon-button
+                        color="accent"
+                        (click)="
+                          isFilter()
+                            ? mudarOperacao(operationMap.FILTRAR)
+                            : mudarOperacao(operationMap.SUB_LISTA, usuarioSelecionado()?.id)
+                        "
+                      >
+                        <mat-icon fontSet="material-symbols-outlined">arrow_circle_left</mat-icon>
+                      </button>
+                    </div>
+                    @if (buscar(); as dado) {
+                      <app-info-dispensas [info]="dado"></app-info-dispensas>
+                    }
+                  </div>
+                }
+                @case ('atualizar') {
+                  <div class="container-operation-register">
+                    <div class="container-operation-action-header">
+                      <span
+                        >Atualizar a Dispensa do Colaborador:
+                        {{ usuarioSelecionado()?.colaborador }}</span
+                      >
+                      <button
+                        mat-icon-button
+                        color="accent"
+                        (click)="
+                          isFilter()
+                            ? mudarOperacao(operationMap.FILTRAR)
+                            : mudarOperacao(operationMap.SUB_LISTA, usuarioSelecionado()?.id)
+                        "
+                      >
+                        <mat-icon fontSet="material-symbols-outlined">arrow_circle_left</mat-icon>
+                      </button>
+                    </div>
+                    @if (buscar(); as dado) {
+                      <app-form-dispensas
+                        [operacaoAtual]="operacaoEstado()"
+                        [registroAtual]="registroEstado()"
+                        [buscar]="dado"
+                        (onMudarOperacao)="mudarOperacao($event, dado.id)"
+                      ></app-form-dispensas>
+                    }
+                  </div>
+                }
+                @case ('situacao') {
+                  <div class="container-operation-register">
+                    <div class="container-operation-action-header">
+                      <span
+                        >Situação da Dispensa do Colaborador:
+                        {{ usuarioSelecionado()?.colaborador }}</span
+                      >
+                      <button
+                        mat-icon-button
+                        color="accent"
+                        (click)="
+                          isFilter()
+                            ? mudarOperacao(operationMap.FILTRAR)
+                            : mudarOperacao(operationMap.SUB_LISTA, usuarioSelecionado()?.id)
+                        "
+                      >
+                        <mat-icon fontSet="material-symbols-outlined">arrow_circle_left</mat-icon>
+                      </button>
+                    </div>
+                    @if (buscar(); as dado) {
+                      <app-process-dispensas
+                        [operacaoAtual]="operacaoEstado()"
+                        [registroAtual]="registroEstado()"
+                        [buscar]="dado"
+                        (onMudarOperacao)="mudarOperacao($event, dado.id)"
+                      ></app-process-dispensas>
+                    }
+                  </div>
+                }
+                @case ('auditoria') {
+                  <div class="container-operation-register">
+                    <div class="container-operation-action-header">
+                      <span
+                        >Auditoria da Penalidade do Colaborador:
+                        {{ usuarioSelecionado()?.colaborador }}</span
+                      >
+                      <button
+                        mat-icon-button
+                        color="accent"
+                        (click)="
+                          isFilter()
+                            ? mudarOperacao(operationMap.FILTRAR)
+                            : mudarOperacao(operationMap.SUB_LISTA, usuarioSelecionado()?.id)
+                        "
+                      >
+                        <mat-icon fontSet="material-symbols-outlined">arrow_circle_left</mat-icon>
+                      </button>
+                    </div>
+                    <app-auditoria [listarAuditoria]="listarAuditoria()"></app-auditoria>
+                  </div>
+                }
+              }
+            </div>
+          </section>
+        }
+      }
+    </div>
+  </section>
+</div>

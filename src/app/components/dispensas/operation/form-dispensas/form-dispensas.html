@@ -1,0 +1,124 @@
+@if (isFinalizado()) {
+  <app-bloqueado></app-bloqueado>
+} @else {
+  <form class="container-operation-forms" (ngSubmit)="executar($event)">
+    <div class="container-operation-forms-separated">
+      <section class="container-operation-forms-group">
+        <div class="container-operation-divisor">
+          <!-- SELECT DO TIPO DE PENALIDADE -->
+          <mat-form-field appearance="outline">
+            <mat-label>Tipo de dispensa</mat-label>
+            <mat-select
+              name="tipoDispensa"
+              placeholder="Selecione o tipo de dispensa"
+              [ngModel]="getField('tipoDispensa')"
+              (ngModelChange)="setField('tipoDispensa', $event)"
+              (openedChange)="!$event && onBlur('tipoDispensa')"
+            >
+              @for (opcao of tipoDispensaOptions; track opcao.value) {
+                <mat-option [value]="opcao.value">{{ opcao.viewValue }}</mat-option>
+              }
+            </mat-select>
+            <mat-hint>
+              @if (obterErro('tipoDispensa')) {
+                <span class="error-message" [class.show]="!!obterErro('tipoDispensa')">{{
+                  obterErro('tipoDispensa')
+                }}</span>
+              }
+            </mat-hint>
+          </mat-form-field>
+
+          <!-- INPUT DE CALENDARIO -->
+          <mat-form-field appearance="outline">
+            <mat-label>Data Inicial</mat-label>
+            <input
+              matInput
+              id="dataInicial"
+              name="dataInicial"
+              [matDatepicker]="pickerInicial"
+              placeholder="Digite ou selecione a data inicial"
+              [ngModel]="getField('dataInicial')"
+              (ngModelChange)="setField('dataInicial', $event)"
+              (input)="filtrarDataInput($event, 'dataInicial')"
+              (blur)="onBlur('dataInicial')"
+              autocomplete="off"
+            />
+            <mat-hint>
+              @if (obterErro('dataInicial')) {
+                <span class="error-message" [class.show]="!!obterErro('dataInicial')">{{
+                  obterErro('dataInicial')
+                }}</span>
+              }
+            </mat-hint>
+            <!-- BOTÃO LIMPAR (só aparece com valor) -->
+            @if (getField('dataInicial')) {
+              <button
+                matSuffix
+                matIconButton
+                type="button"
+                aria-label="Clear"
+                (click)="clearField('dataInicial')"
+              >
+                <mat-icon>close</mat-icon>
+              </button>
+            }
+            <mat-datepicker-toggle
+              matIconSuffix
+              [for]="pickerInicial"
+              (click)="onBlur('dataInicial')"
+            ></mat-datepicker-toggle>
+            <mat-datepicker touchUi #pickerInicial></mat-datepicker>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Data final</mat-label>
+            <input
+              matInput
+              id="dataFinal"
+              name="dataFinal"
+              [matDatepicker]="pickerFinal"
+              placeholder="Digite ou selecione a data final"
+              [ngModel]="getField('dataFinal')"
+              (ngModelChange)="setField('dataFinal', $event)"
+              (input)="filtrarDataInput($event, 'dataFinal')"
+              (blur)="onBlur('dataFinal')"
+              autocomplete="off"
+            />
+            <mat-hint>
+              @if (obterErro('dataFinal')) {
+                <span class="error-message" [class.show]="!!obterErro('dataFinal')">{{
+                  obterErro('dataFinal')
+                }}</span>
+              }
+            </mat-hint>
+            <!-- BOTÃO LIMPAR (só aparece com valor) -->
+            @if (getField('dataFinal')) {
+              <button
+                matSuffix
+                matIconButton
+                type="button"
+                aria-label="Clear"
+                (click)="clearField('dataFinal')"
+              >
+                <mat-icon>close</mat-icon>
+              </button>
+            }
+            <mat-datepicker-toggle
+              matIconSuffix
+              [for]="pickerFinal"
+              (click)="onBlur('dataFinal')"
+            ></mat-datepicker-toggle>
+            <mat-datepicker touchUi #pickerFinal></mat-datepicker>
+          </mat-form-field>
+        </div>
+      </section>
+      <section class="container-operation-forms-button">
+        @if (isAtualizar()) {
+          <button matButton="outlined" type="submit" [disabled]="!isFormValid()">Atualizar</button>
+        } @else {
+          <button matButton="outlined" type="submit" [disabled]="!isFormValid()">Cadastrar</button>
+        }
+      </section>
+    </div>
+  </form>
+} 

@@ -12,9 +12,12 @@
     height: 40px;
   }
   .container-centralized {
-    width: 220px;
     display: flex;
+    &.logo {
+      width: 200px;
+    }
     &.center {
+      width: 440px;
       justify-content: center;
     }
   }
@@ -214,7 +217,7 @@
 .container-main {
   width: 100%;
   height: 100%;
-  
+
   background: var(--color-secondary);
   border: 2px solid var(--color-white);
   border-radius: 10px;

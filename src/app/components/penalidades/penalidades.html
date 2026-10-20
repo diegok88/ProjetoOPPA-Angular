@@ -1,0 +1,213 @@
+<div class="container-operation">
+  <section class="container-operation-header">
+    <h2 class="operacao-h2">Penalidades</h2>
+  </section>
+  <section class="container-operation-main">
+    <div class="container-operation-list">
+      <span>Lista de Colaboradores</span>
+      <app-list-penalidades
+        [listar]="listarGestor()"
+        (abrirRegistro)="mudarOperacao(operationMap.SUB_LISTA, $event)"
+      ></app-list-penalidades>
+    </div>
+    <div class="container-operation-action">
+      @switch (operacaoEstado()) {
+        @case ('inicial') {
+          @if (contador(); as contagem) {
+            <app-inicial-penalidades
+              [contador]="contagem"
+              (tipoFiltro)="mudarFiltro($event)"
+              (abrirFiltro)="mudarOperacao(operationMap.FILTRAR)"
+            ></app-inicial-penalidades>
+          }
+        }
+        @case ('sub-lista') {
+          <section class="container-operation-signup">
+            <div class="container-operation-action-header">
+              <span
+                >Lista de Penalidades do Colaborador: {{ usuarioSelecionado()?.colaborador }}</span
+              >
+              <img
+                class="container-operation-back"
+                src="icons/arrow_circle_left.png"
+                alt="Voltar"
+                (click)="mudarOperacao(operationMap.INICIAL)"
+              />
+            </div>
+            <app-sub-list-penalidades
+              [listar]="listar()"
+              (abrirRegistro)="mudarOperacao(operationMap.REGISTRO, $event)"
+            ></app-sub-list-penalidades>
+            <button
+              matButton="outlined"
+              class="operacao-button"
+              (click)="mudarOperacao(operationMap.CADASTRAR)"
+            >
+              Cadastrar Penalidade
+            </button>
+          </section>
+        }
+        @case ('cadastrar') {
+          <section class="container-operation-signup">
+            <div class="container-operation-action-header">
+              <span
+                >Cadastrar Penalidade do Colaborador: {{ usuarioSelecionado()?.colaborador }}</span
+              >
+              <img
+                class="container-operation-back"
+                src="icons/arrow_circle_left.png"
+                alt="Voltar"
+                (click)="mudarOperacao(operationMap.SUB_LISTA)"
+              />
+            </div>
+            @if (itemAtivo(); as ativo) {
+              <app-form-penalidades
+                [operacaoAtual]="operacaoEstado()"
+                [registroAtual]="registroEstado()"
+                [colaborador]="ativo"
+                (onMudarOperacao)="mudarOperacao(operationMap.SUB_LISTA, ativo)"
+              ></app-form-penalidades>
+            }
+          </section>
+        }
+        @case ('filtrar') {
+          <section class="container-operation-signup">
+            <div class="container-operation-action-header">
+              <span>Filtrar Penalidades: {{ exibirFiltroPenalidade(filtroEstado()) }}</span>
+              <img
+                class="container-operation-back"
+                src="icons/arrow_circle_left.png"
+                alt="Voltar"
+                (click)="mudarOperacao(operationMap.INICIAL)"
+              />
+            </div>
+            <app-filter-penalidades
+              [tipoFiltro]="filtroEstado()"
+              (abrirRegistro)="mudarOperacao(operationMap.REGISTRO, $event)"
+            ></app-filter-penalidades>
+          </section>
+        }
+        @case ('registro') {
+          <section class="container-operation-register">
+            <div class="container-operation-register-toggle">
+              @if (buscar(); as dado) {
+                <app-toggle-register
+                  [onRegistroAtual]="registroEstado()"
+                  (onMudarRegistro)="mudarRegistro($event)"
+                ></app-toggle-register>
+              }
+            </div>
+            <div class="container-operation-separated">
+              @switch (registroEstado()) {
+                @case ('informacao') {
+                  <div class="container-operation-register">
+                    <div class="container-operation-action-header">
+                      <span
+                        >Dados da Penalidade do Colaborador:
+                        {{ usuarioSelecionado()?.colaborador }}</span
+                      >
+                      <button
+                        mat-icon-button
+                        color="accent"
+                        (click)="
+                          isFilter()
+                            ? mudarOperacao(operationMap.FILTRAR)
+                            : mudarOperacao(operationMap.SUB_LISTA, usuarioSelecionado()?.id)
+                        "
+                      >
+                        <mat-icon fontSet="material-symbols-outlined">arrow_circle_left</mat-icon>
+                      </button>
+                    </div>
+                    @if (buscar(); as dado) {
+                      <app-info-penalidades [info]="dado"></app-info-penalidades>
+                    }
+                  </div>
+                }
+                @case ('atualizar') {
+                  <div class="container-operation-register">
+                    <div class="container-operation-action-header">
+                      <span
+                        >Atualizar a Penalidade do Colaborador:
+                        {{ usuarioSelecionado()?.colaborador }}</span
+                      >
+                      <button
+                        mat-icon-button
+                        color="accent"
+                        (click)="
+                          isFilter()
+                            ? mudarOperacao(operationMap.FILTRAR)
+                            : mudarOperacao(operationMap.SUB_LISTA, usuarioSelecionado()?.id)
+                        "
+                      >
+                        <mat-icon fontSet="material-symbols-outlined">arrow_circle_left</mat-icon>
+                      </button>
+                    </div>
+                    @if (buscar(); as dado) {
+                      <app-form-penalidades
+                        [operacaoAtual]="operacaoEstado()"
+                        [registroAtual]="registroEstado()"
+                        [buscar]="dado"
+                        (onMudarOperacao)="mudarOperacao($event, dado.id)"
+                      ></app-form-penalidades>
+                    }
+                  </div>
+                }
+                @case ('situacao') {
+                  <div class="container-operation-register">
+                    <div class="container-operation-action-header">
+                      <span
+                        >Situação da Penalidade do Colaborador:
+                        {{ usuarioSelecionado()?.colaborador }}</span
+                      >
+                      <button
+                        mat-icon-button
+                        color="accent"
+                        (click)="
+                          isFilter()
+                            ? mudarOperacao(operationMap.FILTRAR)
+                            : mudarOperacao(operationMap.SUB_LISTA, usuarioSelecionado()?.id)
+                        "
+                      >
+                        <mat-icon fontSet="material-symbols-outlined">arrow_circle_left</mat-icon>
+                      </button>
+                    </div>
+                    @if (buscar(); as dado) {
+                      <app-process-penalidades
+                        [operacaoAtual]="operacaoEstado()"
+                        [registroAtual]="registroEstado()"
+                        [buscar]="dado"
+                        (onMudarOperacao)="mudarOperacao($event, dado.id)"
+                      ></app-process-penalidades>
+                    }
+                  </div>
+                }
+                @case ('auditoria') {
+                  <div class="container-operation-register">
+                    <div class="container-operation-action-header">
+                      <span
+                        >Auditoria da Penalidade do Colaborador:
+                        {{ usuarioSelecionado()?.colaborador }}</span
+                      >
+                      <button
+                        mat-icon-button
+                        color="accent"
+                        (click)="
+                          isFilter()
+                            ? mudarOperacao(operationMap.FILTRAR)
+                            : mudarOperacao(operationMap.SUB_LISTA, usuarioSelecionado()?.id)
+                        "
+                      >
+                        <mat-icon fontSet="material-symbols-outlined">arrow_circle_left</mat-icon>
+                      </button>
+                    </div>
+                    <app-auditoria [listarAuditoria]="listarAuditoria()"></app-auditoria>
+                  </div>
+                }
+              }
+            </div>
+          </section>
+        }
+      }
+    </div>
+  </section>
+</div>

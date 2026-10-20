@@ -1,0 +1,77 @@
+<div class="container-registro-operation">
+  <section class="container-registro-forms">
+    @if (ativosOptions().length > 0) {
+      <form (ngSubmit)="executar($event)" class="container-forms-registro">
+        <mat-form-field appearance="outline">
+          <mat-label>Ativo</mat-label>
+          <mat-select
+            name="ativoId"
+            placeholder="Selecione o ativo"
+            [ngModel]="getField('ativoId')"
+            (ngModelChange)="setField('ativoId', $event)"
+            (openedChange)="!$event && onBlur('ativoId')"
+          >
+            @for (opcao of ativosOptions(); track opcao.value) {
+              <mat-option [value]="opcao.value">{{ opcao.viewValue }}</mat-option>
+            }
+          </mat-select>
+          <mat-hint>
+            @if (obterErro('ativoId')) {
+              <span class="error-message" [class.show]="!!obterErro('ativoId')">{{
+                obterErro('ativoId')
+              }}</span>
+            }
+          </mat-hint>
+        </mat-form-field>
+        <button matButton="outlined" type="submit" [disabled]="!isFormValid()">Cadastrar</button>
+      </form>
+    } @else {
+      <span class="container-empty-section"> Todos ativos alocados neste colaborador! </span>
+    }
+  </section>
+  <section class="container-registro-table">
+    @if (carregando()) {
+      <div class="operation-list-loading">
+        <mat-spinner diameter="50"></mat-spinner>
+      </div>
+    } @else if (listar().length) {
+      <table mat-table [dataSource]="listar()" class="tabela-forms">
+        <ng-container matColumnDef="codigo">
+          <th mat-header-cell *matHeaderCellDef>Código</th>
+          <td mat-cell *matCellDef="let element">{{ element?.codigo }}</td>
+        </ng-container>
+        <ng-container matColumnDef="ativo">
+          <th mat-header-cell *matHeaderCellDef>Ativo</th>
+          <td mat-cell *matCellDef="let element">
+            {{ element?.ativo.descricao }} - {{ element?.ativo.modelo }}
+          </td>
+        </ng-container>
+        <ng-container matColumnDef="status">
+          <th mat-header-cell *matHeaderCellDef>Status</th>
+          <td mat-cell *matCellDef="let element">
+            <span class="table-chips-status" [class.deactive]="element?.status">{{
+              element?.status ? 'Ativo' : 'Inativo'
+            }}</span>
+          </td>
+        </ng-container>
+        <ng-container matColumnDef="acao">
+          <th mat-header-cell *matHeaderCellDef>Ações</th>
+          <td mat-cell *matCellDef="let element">
+            <button mat-icon-button color="accent">
+              <mat-icon fontSet="material-symbols-outlined" (click)="inativar(element)"
+                >cancel</mat-icon
+              >
+            </button>
+          </td>
+        </ng-container>
+        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+      </table>
+    } @else {
+      <div class="operation-list-empty">
+        <img class="image-list" src="images/mystery.png" alt="Vazia" />
+        <span class="text-list-empty">Lista Vazia!</span>
+      </div>
+    }
+  </section>
+</div>

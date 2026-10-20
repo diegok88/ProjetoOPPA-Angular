@@ -53,21 +53,21 @@ export const DataProcessUsuario: ConfigProcess[] = [
     id: 1,
     processo: 'inativar',
     imagem: 'images/prohibited.png',
-    mensagem: 'Deseja inativar a Usuário',
+    mensagem: 'Deseja inativar o Colaborador',
     botao: 'Inativar',
   },
   {
     id: 2,
     processo: 'ativar',
     imagem: 'images/accept.png',
-    mensagem: 'Deseja ativar a Usuário',
+    mensagem: 'Deseja ativar o Colaborador',
     botao: 'Ativar',
   },
   {
     id: 3,
     processo: 'eliminar',
     imagem: 'images/trash.png',
-    mensagem: 'Deseja eliminar a Usuário',
+    mensagem: 'Deseja eliminar o Colaborador',
     botao: 'Eliminar',
   },
 ];
@@ -189,5 +189,81 @@ export const DataProcessSolucoes: ConfigProcess[] = [
     imagem: 'images/trash.png',
     mensagem: 'Deseja eliminar a Solução',
     botao: 'Eliminar',
+  },
+];
+
+export const DataProcessPenalidades: ConfigProcess[] = [
+  {
+    id: 1,
+    processo: 'inativar',
+    imagem: 'images/prohibited.png',
+    mensagem: 'Deseja retomar ou inativar a Penalidade',
+    botao: 'Inativar',
+  },
+  {
+    id: 2,
+    processo: 'ativar',
+    imagem: 'images/accept.png',
+    mensagem: 'Deseja ativar a Penalidade',
+    botao: 'Ativar',
+  },
+  {
+    id: 3,
+    processo: 'eliminar',
+    imagem: 'images/trash.png',
+    mensagem: 'Deseja eliminar a Penalidade',
+    botao: 'Eliminar',
+  },
+  {
+    id: 4,
+    processo: 'cancelar',
+    imagem: 'images/thumb-up.png',
+    mensagem: 'Deseja cancelar a Penalidade',
+    botao: 'Cancelar',
+  },
+  {
+    id: 5,
+    processo: 'retomar',
+    imagem: 'images/review.png',
+    mensagem: 'Deseja retomar a Penalidade',
+    botao: 'Retomar',
+  },
+];
+
+export const DataProcessDispensas: ConfigProcess[] = [
+  {
+    id: 1,
+    processo: 'inativar',
+    imagem: 'images/prohibited.png',
+    mensagem: 'Deseja inativar a Dispensa',
+    botao: 'Inativar',
+  },
+  {
+    id: 2,
+    processo: 'ativar',
+    imagem: 'images/accept.png',
+    mensagem: 'Deseja ativar a Dispensa',
+    botao: 'Ativar',
+  },
+  {
+    id: 3,
+    processo: 'eliminar',
+    imagem: 'images/trash.png',
+    mensagem: 'Deseja eliminar a Dispensa',
+    botao: 'Eliminar',
+  },
+  {
+    id: 4,
+    processo: 'cancelar',
+    imagem: 'images/review.png',
+    mensagem: 'Deseja cancelar a Dispensa',
+    botao: 'Cancelar',
+  },
+  {
+    id: 5,
+    processo: 'retomar',
+    imagem: 'images/thumb-up.png',
+    mensagem: 'Deseja retomar a Dispensa',
+    botao: 'Retomar',
   },
 ];

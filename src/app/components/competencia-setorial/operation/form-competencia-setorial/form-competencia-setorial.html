@@ -12,7 +12,7 @@
             (openedChange)="!$event && onBlur('setorId')"
           >
             @for (opcao of setoresOptions(); track opcao.value) {
-              <mat-option [value]="opcao.value">{{ opcao.viewValue }}</mat-option>
+              <mat-option [value]="opcao.value">{{ opcao.viewValue }}</mat-option> 
             }
           </mat-select>
           <mat-hint>
@@ -62,7 +62,3 @@
     </table>
   </section>
 </div>
-
-<!--
-     
--->

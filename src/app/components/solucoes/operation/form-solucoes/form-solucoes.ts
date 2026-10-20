@@ -78,7 +78,6 @@ export class FormSolucoes implements OnInit {
   private solucoesService = inject(SolucoesService);
   private falhasService = inject(FalhasService);
   private perfisService = inject(PerfilService);
-  private authService = inject(AuthService);
 
   private cdr = inject(ChangeDetectorRef);
 
@@ -189,13 +188,14 @@ export class FormSolucoes implements OnInit {
   ngOnInit(): void {
     this.carregarFalhas().subscribe();
     this.carregarPerfis().subscribe();
-    console.log(this.isAtualizar(), this.buscar()?.id);
     if (this.isAtualizar() && this.buscar()?.id) {
       const dados = this.preencherFormulario();
       this.solucoesModel.set(dados);
       setTimeout(() => {
         this.cdr.detectChanges();
       }, 0);
+    } else {
+      this.solucoesModel.set(INICIALIZAR_SOLUCOES_FORMS());
     }
   }
 
@@ -301,13 +301,5 @@ export class FormSolucoes implements OnInit {
     if (typeof value === 'boolean') return false;
     if (value instanceof Date) return null;
     return null;
-  }
-
-  private resetForm(): void {
-    this.solucoesModel.set(INICIALIZAR_SOLUCOES_FORMS());
-    this.formSubmitted.set(false);
-    this.touchedSubmitted.set(false);
-    this.invalidCharFields.set({});
-    this.fieldTouched.set({});
   }
 }
