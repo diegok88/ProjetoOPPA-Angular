@@ -43,7 +43,7 @@ export class AtivosService {
   }
 
   listar(query?: string): Observable<AtivosModel[]> {
-    return this.http.get<AtivosModel[]>(`${this.apiUrl}?${query}`).pipe( 
+    return this.http.get<AtivosModel[]>(`${this.apiUrl}?${query}`).pipe(
       tap((dados) => {
         this.listarAtivosSignal.set(dados);
       }),
@@ -77,9 +77,19 @@ export class AtivosService {
   }
 
   /* LIMPEZA DOS SIGNALS DE LISTAR E BUSCAR */
+
+  public limparTodos() {
+    this.limparListar();
+    this.limparBuscar();
+    this.limparContador();
+  }
+  public limparListar() {
+    this.listarAtivosSignal.set([]);
+  }
   public limparBuscar() {
     this.buscarAtivosSignal.set(null);
-    this.listarAtivosSignal.set([]);
+  }
+  public limparContador() {
     this.contadorAtivosSignal.set(null);
   }
 }

@@ -10,8 +10,11 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  flex-direction: column;
   gap: 20px;
+
+  &.normal {
+    flex-direction: column;
+  }
 }
 
 .operation-process-image {

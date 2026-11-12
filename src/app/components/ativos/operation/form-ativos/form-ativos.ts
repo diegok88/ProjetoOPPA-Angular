@@ -255,8 +255,8 @@ export class FormAtivos implements OnInit {
 
   /* FUNÇÃO DE CARREGAMENTO A CADA SERVIÇO CONCLUIDO */
   protected carregar() {
-    const empresa = this.buscar().empresaId;
-    const campos = 'id,codigo,descricao';
+    const empresa = this.authService.getPerfil()?.empresaId;
+    const campos = 'id,codigo,descricao,modelo';
     const query = `empresaId=${empresa}&campos=${campos}`;
     return this.ativosService.listar(query);
   }

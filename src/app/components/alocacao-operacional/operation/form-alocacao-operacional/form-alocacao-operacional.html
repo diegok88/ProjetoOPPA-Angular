@@ -1,0 +1,49 @@
+@if (isDisponivel()) {
+  <form (ngSubmit)="executarIndisponibilidade($event)" class="container-operation-process">
+    <section class="container-operation-process-group normal">
+      <img class="operation-process-image" src="images/setting_bloq.png" alt="Imagem" />
+      <span>O ativo da tag {{ alocacao().tagAtivo?.descricao }} está indisponível?</span>
+    </section>
+    <section class="container-operation-process-group separated">
+      <button matButton="outlined" type="button" (click)="cadastrarAlocacao()">Não</button>
+      <button matButton="outlined" type="submit">Sim</button>
+    </section>
+  </form>
+} @else {
+  <form class="container-operation-forms" (ngSubmit)="executar($event)">
+    <div class="container-operation-forms-separated">
+      <section class="container-operation-forms-group">
+        <div class="container-operation-divisor">
+          <mat-form-field appearance="outline">
+            <mat-label>Operador</mat-label>
+            <mat-select
+              name="operadorId"
+              placeholder="Selecione o operador"
+              [ngModel]="getField('operadorId')"
+              (ngModelChange)="setField('operadorId', $event)"
+              (openedChange)="!$event && onBlur('operadorId')"
+            >
+              @for (opcao of operadorOptions(); track opcao.value) {
+                <mat-option [value]="opcao.value">{{ opcao.viewValue }}</mat-option>
+              }
+            </mat-select>
+            <mat-hint>
+              @if (obterErro('operadorId')) {
+                <span class="error-message" [class.show]="!!obterErro('operadorId')">{{
+                  obterErro('operadorId')
+                }}</span>
+              }
+            </mat-hint>
+          </mat-form-field>
+        </div>
+      </section>
+      <section class="container-operation-forms-button">
+        @if (isAtualizar()) {
+          <button matButton="outlined" type="submit" [disabled]="!isFormValid()">Atualizar</button>
+        } @else {
+          <button matButton="outlined" type="submit" [disabled]="!isFormValid()">Cadastrar</button>
+        }
+      </section>
+    </div>
+  </form>
+}

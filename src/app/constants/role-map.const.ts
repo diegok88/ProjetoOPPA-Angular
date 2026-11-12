@@ -4,4 +4,4 @@ export const ROLES_MAP = {
   GER1: 'GERENTE - NIVEL 1',
   SUP1: 'SUPERVISOR - NIVEL 1',
   OPE1: 'OPERADOR - NIVEL 1',
-} as const;
+} as const; 

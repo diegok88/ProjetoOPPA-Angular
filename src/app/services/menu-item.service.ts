@@ -17,24 +17,45 @@ export class MenuItemService {
       caminho: 'principal',
       papeis: [ROLES_MAP.ASN1, ROLES_MAP.ADN1, ROLES_MAP.GER1, ROLES_MAP.SUP1],
     },
-    // Gestão acessado pela assistencia e administrador
+    // Gestão acessado pela assistencia
     {
       rotulo: 'Gestão',
       icone: 'icons/group.png',
       chave: 'gestao',
-      papeis: [ROLES_MAP.ASN1, ROLES_MAP.ADN1],
+      papeis: [ROLES_MAP.ASN1],
       children: [
         { rotulo: 'Colaboradores', icone: 'icons/badge.png', caminho: 'usuario' },
         {
-          rotulo: 'Alocações',
+          rotulo: 'Alocação Operacional',
           icone: 'icons/swap_horizontal_circle.png',
-          caminho: 'gestao/alocacoes',
+          caminho: 'alocacao-operacional',
+        },
+        {
+          rotulo: 'Competência Setorial',
+          icone: 'icons/demography.png',
+          caminho: 'competencia-setorial',
         },
         {
           rotulo: 'Competência Operacional',
-          icone: 'icons/swap_horizontal_circle.png',
+          icone: 'icons/person_apron.png',
           caminho: 'competencia-operacional',
         },
+        {
+          rotulo: 'Dispensas',
+          icone: 'icons/calendar_add_on.png',
+          caminho: 'dispensas',
+        },
+        { rotulo: 'Penalidades', icone: 'icons/dangerous.png', caminho: 'penalidades' },
+      ],
+    },
+    // Gestão acessado pela administrador
+    {
+      rotulo: 'Gestão',
+      icone: 'icons/group.png',
+      chave: 'gestao',
+      papeis: [ROLES_MAP.ADN1],
+      children: [
+        { rotulo: 'Colaboradores', icone: 'icons/badge.png', caminho: 'usuario' },
         {
           rotulo: 'Dispensas',
           icone: 'icons/calendar_add_on.png',
@@ -50,18 +71,44 @@ export class MenuItemService {
       chave: 'gestao',
       papeis: [ROLES_MAP.GER1],
       children: [
-        { rotulo: 'Usuários', icone: 'icons/badge.png', caminho: 'usuario' },
+        { rotulo: 'Colaboradores', icone: 'icons/badge.png', caminho: 'usuario' },
         {
-          rotulo: 'Alocações',
-          icone: 'icons/swap_horizontal_circle.png',
-          caminho: 'gestao/alocacoes',
+          rotulo: 'Competência Setorial',
+          icone: 'icons/demography.png',
+          caminho: 'competencia-setorial',
         },
         {
           rotulo: 'Dispensas',
           icone: 'icons/calendar_add_on.png',
-          caminho: 'gestao/dispensas',
+          caminho: 'dispensas',
         },
-        { rotulo: 'Penalidades', icone: 'icons/dangerous.png', caminho: 'gestao/penalidades' },
+        { rotulo: 'Penalidades', icone: 'icons/dangerous.png', caminho: 'penalidades' },
+      ],
+    },
+    // Gestão acessado pela supervisor
+    {
+      rotulo: 'Gestão',
+      icone: 'icons/group.png',
+      chave: 'gestao',
+      papeis: [ROLES_MAP.SUP1],
+      children: [
+        { rotulo: 'Colaboradores', icone: 'icons/badge.png', caminho: 'usuario' },
+        {
+          rotulo: 'Alocação Operacional',
+          icone: 'icons/swap_horizontal_circle.png',
+          caminho: 'alocacao-operacional',
+        },
+        {
+          rotulo: 'Competência Operacional',
+          icone: 'icons/person_apron.png',
+          caminho: 'competencia-operacional',
+        },
+        {
+          rotulo: 'Dispensas',
+          icone: 'icons/calendar_add_on.png',
+          caminho: 'dispensas',
+        },
+        { rotulo: 'Penalidades', icone: 'icons/dangerous.png', caminho: 'penalidades' },
       ],
     },
     // Acessado somente pela assistencia
@@ -87,7 +134,7 @@ export class MenuItemService {
       rotulo: 'Solicitações',
       icone: 'icons/list_alt.png',
       chave: 'solicitacoes',
-      papeis: [ROLES_MAP.ASN1, ROLES_MAP.ADN1],
+      papeis: [ROLES_MAP.ASN1, ROLES_MAP.ADN1, ROLES_MAP.GER1, ROLES_MAP.SUP1],
       children: [
         { rotulo: 'Escrever', icone: 'icons/box_edit.png', caminho: 'solicitacoes/escrever' },
         { rotulo: 'Enviadas', icone: 'icons/outbox.png', caminho: 'solicitacoes/enviadas' },
@@ -122,6 +169,7 @@ export class MenuItemService {
         { rotulo: 'Operacional', icone: 'icons/speed.png', caminho: 'eficiencia/operacional' },
       ],
     },
+    // Empresa acessado somente pelo assistência e administrador
     {
       rotulo: 'Empresa',
       icone: 'icons/factory.png',
@@ -130,18 +178,14 @@ export class MenuItemService {
       children: [
         { rotulo: 'Empresa', icone: 'icons/add_business.png', caminho: 'empresa' },
         { rotulo: 'Setores', icone: 'icons/add_column_right.png', caminho: 'setores' },
-        {
-          rotulo: 'Competência Setorial',
-          icone: 'icons/demography.png',
-          caminho: 'competencia-setorial',
-        },
       ],
     },
+    // Empresa acessado somente pelo assistência e administrador
     {
       rotulo: 'Ativos',
       icone: 'icons/settings_applications.png',
       chave: 'ativos',
-      papeis: [ROLES_MAP.ASN1],
+      papeis: [ROLES_MAP.ASN1, ROLES_MAP.ADN1],
       children: [
         { rotulo: 'Ativos', icone: 'icons/precision_manufacturing.png', caminho: 'ativos' },
         { rotulo: 'Tags Ativos', icone: 'icons/manufacturing.png', caminho: 'tag-ativo' },
@@ -155,11 +199,26 @@ export class MenuItemService {
         { rotulo: 'Soluções', icone: 'icons/lightbulb_circle.png', caminho: 'solucoes' },
       ],
     },
+    // Empresa acessado somente pelo gerente e supervisor
+    {
+      rotulo: 'Ativos',
+      icone: 'icons/settings_applications.png',
+      chave: 'ativos',
+      papeis: [ROLES_MAP.GER1, ROLES_MAP.SUP1],
+      children: [
+        {
+          rotulo: 'Estados do Ativos',
+          icone: 'icons/manage_history.png',
+          caminho: 'ativos/estados-ativos',
+        },
+        { rotulo: 'Ocorrências', icone: 'icons/problem.png', caminho: 'ativos/ocorrencias' },
+      ],
+    },
     {
       rotulo: 'Usuário',
       icone: 'icons/account_box.png',
       chave: 'usuario',
-      papeis: [ROLES_MAP.ASN1, ROLES_MAP.ADN1],
+      papeis: [ROLES_MAP.ASN1, ROLES_MAP.ADN1, ROLES_MAP.GER1, ROLES_MAP.SUP1],
       children: [
         { rotulo: 'Informações', icone: 'icons/id_card.png', caminho: 'informacoes' },
         { rotulo: 'Trocar senha', icone: 'icons/lock_reset.png', caminho: 'trocar-senha' },

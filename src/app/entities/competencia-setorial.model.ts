@@ -6,9 +6,9 @@ export interface CompetenciaSetorialModel {
   colaboradorId: string;
   gestorId?: string;
   setorId: string;
+  setor?: { id: string; codigo: number; descricao: string };
   turno?: TurnoType;
   status?: boolean;
-  setor?: { descricao: string };
 }
 
 export interface CompetenciaSetorialForm {

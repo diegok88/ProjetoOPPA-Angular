@@ -4,7 +4,8 @@ import { RequestHttp } from '../constants/requests.const';
 import { catchError, Observable, tap, throwError } from 'rxjs';
 
 import { Contador } from '../interfaces/counter.interface';
-import { TagAtivosForm, TagAtivosModel } from '../entities/tag-ativo.model';
+import { QueryTagAtivos, TagAtivosForm, TagAtivosModel } from '../entities/tag-ativo.model';
+import { PaginatedResponse } from '../interfaces/paginator.interface';
 
 @Injectable({
   providedIn: 'root',
@@ -15,6 +16,14 @@ export class TagAtivosService {
 
   private listarTagAtivosSignal = signal<TagAtivosModel[] | []>([]);
   public listarTagAtivos = this.listarTagAtivosSignal.asReadonly();
+
+  private filtrarTagAtivosSignal = signal<PaginatedResponse<TagAtivosModel>>({
+    dados: [],
+    total: 0,
+    pagina: 1,
+    tamanho: 10,
+  });
+  public filtrarTagAtivos = this.filtrarTagAtivosSignal.asReadonly();
 
   private buscarTagAtivosSignal = signal<TagAtivosModel | null>(null);
   public buscarTagAtivo = this.buscarTagAtivosSignal.asReadonly();
@@ -31,7 +40,7 @@ export class TagAtivosService {
   }
 
   ativar(id: string): Observable<TagAtivosModel> {
-    return this.http.patch<TagAtivosModel>(`${this.apiUrl}/active/${id}`, {}); 
+    return this.http.patch<TagAtivosModel>(`${this.apiUrl}/active/${id}`, {});
   }
 
   inativar(id: string): Observable<TagAtivosModel> {
@@ -45,6 +54,24 @@ export class TagAtivosService {
   listar(query?: string): Observable<TagAtivosModel[]> {
     return this.http.get<TagAtivosModel[]>(`${this.apiUrl}?${query}`).pipe(
       tap((dados) => {
+        console.log(dados);
+        this.listarTagAtivosSignal.set(dados);
+      }),
+      catchError((error) => throwError(() => error)),
+    );
+  } 
+
+  listarFiltro(query = ''): Observable<PaginatedResponse<TagAtivosModel>> {
+    const url = query ? `${this.apiUrl}?${query}` : this.apiUrl;
+
+    return this.http
+      .get<PaginatedResponse<TagAtivosModel>>(url)
+      .pipe(tap((res) => this.filtrarTagAtivosSignal.set(res)));
+  }
+
+  listarTags(query: string): Observable<TagAtivosModel[]> {
+    return this.http.get<TagAtivosModel[]>(`${this.apiUrl}/setor?${query}`).pipe(
+      tap((dados) => {
         this.listarTagAtivosSignal.set(dados);
       }),
       catchError((error) => throwError(() => error)),
@@ -53,7 +80,7 @@ export class TagAtivosService {
 
   /* BUSCA O DADO UNICO SOLICITADO */
   buscar(id: string): Observable<TagAtivosModel> {
-    return this.http.get<TagAtivosModel>(`${this.apiUrl}/${id}`).pipe( 
+    return this.http.get<TagAtivosModel>(`${this.apiUrl}/${id}`).pipe(
       tap((dado) => {
         this.buscarTagAtivosSignal.set(dado);
       }),
@@ -77,9 +104,18 @@ export class TagAtivosService {
   }
 
   /* LIMPEZA DOS SIGNALS DE LISTAR E BUSCAR */
+  public limparTodos() {
+    this.limparListar();
+    this.limparBuscar();
+    this.limparContador();
+  }
+  public limparListar() {
+    this.listarTagAtivosSignal.set([]);
+  }
   public limparBuscar() {
     this.buscarTagAtivosSignal.set(null);
-    this.listarTagAtivosSignal.set([]);
+  }
+  public limparContador() {
     this.contadorTagAtivosSignal.set(null);
   }
 }

@@ -66,7 +66,7 @@ export class DispensasService {
       catchError((error) => throwError(() => error)),
     );
   }
-  counter(query?: string): Observable<ContadorDispensas> { 
+  counter(query?: string): Observable<ContadorDispensas> {
     return this.http.get<ContadorDispensas>(`${this.apiUrl}/counter?${query}`).pipe(
       tap((dado) => {
         this.contadorDispensasSignal.set(dado);

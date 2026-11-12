@@ -31,6 +31,11 @@ import { TagAtivosModel, INICIALIZAR_TAGATIVOS_ENTITY } from '../../../../entiti
 import { TagAtivosService } from '../../../../services/tag-ativo.service';
 import { DataProcessTagAtivo } from '../../../../constants/data-process.const';
 
+interface ItemTagAtivo {
+  operacao: OperationType;
+  item?: string;
+}
+
 @Component({
   selector: 'app-process-tag-ativos',
   imports: [Bloqueado, FormsModule, MatButtonModule],
@@ -57,7 +62,7 @@ export class ProcessTagAtivos implements OnInit {
   public operacaoAtual = input<OperationType | undefined>();
   public registroAtual = input<RecordType | undefined>();
   public buscar = input<TagAtivosModel>(INICIALIZAR_TAGATIVOS_ENTITY());
-  public onMudarOperacao = output<OperationType>();
+  public onMudarOperacao = output<ItemTagAtivo>();
 
   /* INICIALIZAR O PROCESSO */
   ngOnInit(): void {
@@ -92,6 +97,8 @@ export class ProcessTagAtivos implements OnInit {
 
     const processo = this.tipoProcesso() === RecordMap.ELIMINAR;
     const ativado = this.buscar().status === true;
+    const operacaoInicial: ItemTagAtivo = { operacao: OperationMap.INICIAL };
+    const operacaoRegistro: ItemTagAtivo = { operacao: OperationMap.REGISTRO };
 
     if (processo && ativado) {
       this.finalizarService.finalizar({
@@ -114,7 +121,7 @@ export class ProcessTagAtivos implements OnInit {
         })
         .subscribe((confirmado) => {
           if (confirmado === 'finalizado') {
-            this.onMudarOperacao.emit(OperationMap.REGISTRO);
+            this.onMudarOperacao.emit(operacaoRegistro);
             this.carregar().subscribe();
             this.carregarContador().subscribe();
             this.finalizarService.finalizar({
@@ -149,7 +156,7 @@ export class ProcessTagAtivos implements OnInit {
         })
         .subscribe((confirmado) => {
           if (confirmado === 'finalizado') {
-            this.onMudarOperacao.emit(OperationMap.REGISTRO);
+            this.onMudarOperacao.emit(operacaoRegistro);
             this.carregar().subscribe();
             this.carregarContador().subscribe();
             this.finalizarService.finalizar({
@@ -184,7 +191,7 @@ export class ProcessTagAtivos implements OnInit {
         })
         .subscribe((confirmado) => {
           if (confirmado === 'finalizado') {
-            this.onMudarOperacao.emit(OperationMap.INICIAL);
+            this.onMudarOperacao.emit(operacaoInicial);
             this.carregar().subscribe();
             this.carregarContador().subscribe();
             this.finalizarService.finalizar({

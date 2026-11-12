@@ -1,11 +1,11 @@
 export interface CompetenciaOperacionalModel {
   id?: string;
   operadorId: string;
-  operador?: { nome: string; cracha: string } | null;
+  operador?: { id: string; nome: string; cracha: string } | null;
   gestorId: string;
-  gestor?: { nome: string; cracha: string } | null;
+  gestor?: { id: string; nome: string; cracha: string } | null;
   ativoId: string;
-  ativo?: { nome: string } | null;
+  ativo?: { id: string; descricao: string; modelo: string } | null;
   status?: boolean;
 }
 

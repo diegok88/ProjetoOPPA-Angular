@@ -1,33 +1,74 @@
-@if (carregando()) {
-  <div class="operation-list-loading">
-    <mat-spinner diameter="50"></mat-spinner>
+@if (!isTagAtivo()) {
+  <div class="container-operation-table-header">
+    <span>Lista de Ativos</span>
   </div>
-} @else if (listar().length) {
-  <table mat-table [dataSource]="listar()" class="tabela-lista">
-    <ng-container matColumnDef="codigo">
-      <th mat-header-cell *matHeaderCellDef>Codigo</th>
-      <td mat-cell *matCellDef="let element">{{ element?.codigo }}</td>
-    </ng-container>
-    <ng-container matColumnDef="descricao">
-      <th mat-header-cell *matHeaderCellDef>Descrição</th>
-      <td mat-cell *matCellDef="let element">
-        {{ element?.descricao }}
-      </td>
-    </ng-container>
-    <ng-container matColumnDef="acao">
-      <th mat-header-cell *matHeaderCellDef>Ação</th>
-      <td mat-cell *matCellDef="let element">
-        <button mat-icon-button color="accent" (click)="onAbrirRegistro(element.id)">
-          <mat-icon fontSet="material-symbols-outlined">more_horiz</mat-icon>
-        </button>
-      </td>
-    </ng-container>
-    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
-    <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
-  </table>
+  @if (carregandoListarAtivos()) {
+    <div class="operation-list-loading">
+      <mat-spinner diameter="50"></mat-spinner>
+    </div>
+  } @else if (listarAtivos().length) {
+    <table mat-table [dataSource]="listarAtivos()" class="tabela-lista ativos">
+      <ng-container matColumnDef="codigo">
+        <th mat-header-cell *matHeaderCellDef>Código</th>
+        <td mat-cell *matCellDef="let element">{{ element?.codigo }}</td>
+      </ng-container>
+      <ng-container matColumnDef="ativo">
+        <th mat-header-cell *matHeaderCellDef>Ativo</th>
+        <td mat-cell *matCellDef="let element">{{ element?.descricao }} - {{ element?.modelo }}</td>
+      </ng-container>
+      <ng-container matColumnDef="acao">
+        <th mat-header-cell *matHeaderCellDef>Ação</th>
+        <td mat-cell *matCellDef="let element">
+          <button mat-icon-button color="accent" (click)="exibirTags(element.id)">
+            <mat-icon fontSet="material-symbols-outlined">more_horiz</mat-icon>
+          </button>
+        </td>
+      </ng-container>
+      <tr mat-header-row *matHeaderRowDef="displayedColumnsAtivos"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedColumnsAtivos"></tr>
+    </table>
+  } @else {
+    <div class="operation-list-empty">
+      <img class="image-list" src="images/mystery.png" alt="Vazia" />
+      <span class="text-list-empty">Lista Vazia!</span>
+    </div>
+  }
 } @else {
-  <div class="operation-list-empty">
-    <img class="image-list" src="images/mystery.png" alt="Vazia" />
-    <span class="text-list-empty">Lista Vazia!</span>
+  <div class="container-operation-table-header">
+    <span>Lista de Tags do Ativo</span>
+    <button mat-icon-button color="accent" (click)="sairTags()">
+      <mat-icon fontSet="material-symbols-outlined">arrow_circle_left</mat-icon>
+    </button>
   </div>
+  @if (carregandoTags()) {
+    <div class="operation-list-loading">
+      <mat-spinner diameter="50"></mat-spinner>
+    </div>
+  } @else if (listarTags().length) {
+    <table mat-table [dataSource]="listarTags()" class="tabela-lista tags">
+      <ng-container matColumnDef="codigo">
+        <th mat-header-cell *matHeaderCellDef>Código</th>
+        <td mat-cell *matCellDef="let element">{{ element.codigo }}</td>
+      </ng-container>
+      <ng-container matColumnDef="descricao">
+        <th mat-header-cell *matHeaderCellDef>Descrição</th>
+        <td mat-cell *matCellDef="let element">{{ element.descricao }}</td>
+      </ng-container>
+      <ng-container matColumnDef="acao">
+        <th mat-header-cell *matHeaderCellDef>Ação</th>
+        <td mat-cell *matCellDef="let element">
+          <button mat-icon-button color="accent" (click)="onAbrirRegistro(element.id)">
+            <mat-icon fontSet="material-symbols-outlined">more_horiz</mat-icon>
+          </button>
+        </td>
+      </ng-container>
+      <tr mat-header-row *matHeaderRowDef="displayedColumnsTags"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedColumnsTags"></tr>
+    </table>
+  } @else {
+    <div class="operation-list-empty">
+      <img class="image-list" src="images/mystery.png" alt="Vazia" />
+      <span class="text-list-empty">Lista Vazia!</span>
+    </div>
+  }
 }

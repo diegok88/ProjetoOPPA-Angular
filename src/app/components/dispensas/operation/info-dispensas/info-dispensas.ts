@@ -17,7 +17,7 @@ import { MatListModule } from '@angular/material/list';
   styles: ``,
 })
 export class InfoDispensas {
-  public info = input<DispensaModel>(INICIALIZAR_DISPENSAS_ENTITY());
+  public info = input<DispensaModel>(INICIALIZAR_DISPENSAS_ENTITY()); 
 
   public exibirTipoDispensa(tipo: TipoDispensaType): string {
     return Object.values(TipoDispensa).find((item) => item.valor === tipo)?.label ?? tipo;

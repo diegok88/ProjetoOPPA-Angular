@@ -10,7 +10,7 @@
           (ngModelChange)="setField('ativoId', $event)"
         >
           @for (opcao of ativosOptions(); track opcao.value) {
-            <mat-option [value]="opcao.value">{{ opcao.viewValue }}</mat-option>
+            <mat-option [value]="opcao.value">{{ opcao.viewValue }}</mat-option> 
           }
         </mat-select>
       </mat-form-field>
@@ -53,7 +53,7 @@
       </table>
     } @else {
       <div class="operation-list-empty">
-        <img class="image-list" src="images/mystery.png" alt="Vazia" />
+        <img class="image-list" src="images/mystery.png" alt="Vazia" /> 
         <span class="text-list-empty">Lista Vazia!</span>
       </div>
     }

@@ -31,6 +31,15 @@ export class CompetenciaSetorialService {
     return this.http.patch<CompetenciaSetorialModel>(`${this.apiUrl}/deactive/${id}`, {});
   }
 
+  listar(query?: string): Observable<CompetenciaSetorialModel[]> {
+    return this.http.get<CompetenciaSetorialModel[]>(`${this.apiUrl}?${query}`).pipe(
+      tap((dados) => {
+        this.listarCompSetSignal.set(dados);
+      }),
+      catchError((error) => throwError(() => error)),
+    );
+  }
+
   /* BUSCA O DADOS PARA A TABELA COM APENAS DADOS NECESSARIOS */
   listarTabela(id: string): Observable<CompetenciaSetorialModel[]> {
     return this.http.get<CompetenciaSetorialModel[]>(`${this.apiUrl}/list/${id}`).pipe(

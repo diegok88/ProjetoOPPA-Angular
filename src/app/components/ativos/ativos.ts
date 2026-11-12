@@ -42,7 +42,7 @@ import { ProcessAtivos } from './operation/process-ativos/process-ativos';
 })
 export class Ativos implements OnInit, OnDestroy {
   /* INJEÇÃO DE DEPENDENCIAS DE SERVIÇOS */
-  private ativosService = inject(AtivosService);
+  private ativosService = inject(AtivosService); 
   private authService = inject(AuthService);
   private auditoriaService = inject(AuditoriaService);
 
@@ -111,15 +111,13 @@ export class Ativos implements OnInit, OnDestroy {
 
   /* FUNÇÃO DE MUDANÇA DE OPERAÇÃO */
   protected mudarOperacao(operacao: OperationType, item?: string): void {
-    /* Se operação estiver vazia inicializa na tela INICIAL */
-    if (!operacao) this.operacaoEstado.set(OperationMap.INICIAL);
-    if (operacao === OperationMap.REGISTRO) {
-      /* Carrega os dados do ativo se o perfil for diferente de ASSISTENCIA */
-      if (!this.initialAuthorization()) {
-        const dado = this.listar()?.[0]?.id ?? '';
-        this.carregarDado(dado).subscribe();
-        this.carregarRegistro(dado);
-      }
+    if (!operacao || operacao === OperationMap.INICIAL) {
+      this.operacaoEstado.set(OperationMap.INICIAL);
+    }
+    if (operacao === OperationMap.REGISTRO && item) {
+      this.carregarDado(item).subscribe();
+      this.carregarRegistro(item);
+
       this.mudarRegistro(RecordMap.INFORMACAO);
       if (item) this.carregarRegistro(item);
       else this.operacaoEstado.set(OperationMap.INICIAL);

@@ -53,7 +53,7 @@ export class CompetenciaOperacional {
   protected operacaoEstado = signal<OperationType>(OperationMap.INICIAL);
   protected filtroEstado = signal<FiltroCompetenciaOperacionalType>(
     FiltroCompetenciaOperacional.TOTAIS.valor,
-  ); 
+  );
   protected auditoriaEstado = signal<boolean>(true);
   protected usuarioSelecionado = signal<ItemUsuario | null>(null);
 
@@ -75,7 +75,7 @@ export class CompetenciaOperacional {
   /* FUNÇÃO DE CARREGAMENTO DE LISTA */
   protected carregarGestor() {
     const incluir = 'colaborador_parcial';
-    const query = `incluir=${incluir}&gestor=${true}`;
+    const query = `incluir=${incluir}&status=${true}&gestor=${true}`;
     return this.gestorService.listar(query);
   }
 

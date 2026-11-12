@@ -25,3 +25,14 @@ export interface ContadorDispensas {
   bancoDeHoras: number;
   ferias: number;
 }
+
+export interface ContadorAlocacao {
+  total: number;
+  aceito: number;
+  recusado: number;
+  aguardando: number;
+  alocado: number;
+  disponivel: number;
+  indisponivel: number;
+  finalizado: number;
+}

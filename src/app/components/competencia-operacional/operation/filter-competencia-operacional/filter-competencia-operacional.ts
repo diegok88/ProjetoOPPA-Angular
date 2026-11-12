@@ -149,7 +149,6 @@ export class FilterCompetenciaOperacional {
     return query;
   }
 
-  /* FUNÇÃO DE TRANSFORMAÇÃO PARA STRING A QUERY DE CONSULTA */
   private transformarQuery(query: CompetenciaQuery): string {
     const params = new URLSearchParams({ campos: CAMPOS_COMPETENCIA });
     Object.entries(query).forEach(([chave, valor]) => {
@@ -158,7 +157,6 @@ export class FilterCompetenciaOperacional {
     return params.toString();
   }
 
-  /* FUNÇÃO DE CARREGAMENTO DA LISTA */
   private carregarCompetencias() {
     const query = this.transformarQuery(this.montarQuery());
     return this.competenciaOperacionalService.listar(query);
@@ -169,7 +167,6 @@ export class FilterCompetenciaOperacional {
     return this.ativosService.listar(query);
   }
 
-  /* FUNÇÃO DE LIMPEZA DO CAMPO */
   protected clearField(field: keyof CompetenciaOperacionalForm): void {
     const valorAtual = this.competenciaOperacionalModel()[field];
     const emptyValue = this.getEmptyValue(valorAtual);

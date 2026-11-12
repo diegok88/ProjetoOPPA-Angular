@@ -109,7 +109,7 @@ export class Penalidades {
   /* FUNÇÃO DE CARREGAMENTO DE LISTA - Aplicado na lista */
   private carregarGestor() {
     const incluir = 'colaborador_parcial';
-    const query = `incluir=${incluir}&gestor=${true}`;
+    const query = `incluir=${incluir}&status=${true}&gestor=${true}`;
     return this.gestorService.listar(query);
   }
 

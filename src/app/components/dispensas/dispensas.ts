@@ -53,7 +53,7 @@ interface ItemUsuario {
 })
 export class Dispensas {
   /* INJEÇÃO DE DEPENDENCIAS DE SERVIÇOS */
-  private dispensasService = inject(DispensasService); 
+  private dispensasService = inject(DispensasService);
   private gestorService = inject(GestorService);
   private authService = inject(AuthService);
   private auditoriaService = inject(AuditoriaService);
@@ -108,7 +108,7 @@ export class Dispensas {
   /* FUNÇÃO DE CARREGAMENTO DE LISTA - Aplicado na lista */
   private carregarGestor() {
     const incluir = 'colaborador_parcial';
-    const query = `incluir=${incluir}&gestor=${true}`;
+    const query = `incluir=${incluir}&status=${true}&gestor=${true}`;
     return this.gestorService.listar(query);
   }
 
@@ -134,14 +134,14 @@ export class Dispensas {
       this.carregarContador().subscribe();
     }
 
-    if (operacao === OperationMap.SUB_LISTA && item) {
+    if (operacao === OperationMap.SUB_LISTA && item) { 
       this.carregarUsuarioSelecionado(item);
       if (!this.itemAtivo()) this.itemAtivo.set(item);
       if (this.itemAtivo() !== item) {
         this.itemAtivo.set(item);
       }
       const usuarioId = this.itemAtivo() ?? item;
-      this.carregarDispensas(usuarioId).subscribe();
+      this.carregarDispensas(usuarioId).subscribe(); 
       this.isFilter.set(false);
       this.operacaoEstado.set(operacao);
     }

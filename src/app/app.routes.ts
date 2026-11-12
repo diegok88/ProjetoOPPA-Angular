@@ -19,13 +19,23 @@ export const routes: Routes = [
         path: 'principal',
         loadComponent: () => import('./components/principal/principal').then((p) => p.Principal),
         canActivate: [roleGuard],
-        data: { roles: [ROLES_MAP.ASN1, ROLES_MAP.ADN1] },
+        data: { roles: [ROLES_MAP.ASN1, ROLES_MAP.ADN1, ROLES_MAP.GER1, ROLES_MAP.SUP1] },
       },
+      //  GESTÃO
       {
         path: 'usuario',
         loadComponent: () => import('./components/usuario/usuario').then((u) => u.Usuario),
         canActivate: [roleGuard],
-        data: { roles: [ROLES_MAP.ASN1, ROLES_MAP.ADN1] },
+        data: { roles: [ROLES_MAP.ASN1, ROLES_MAP.ADN1, ROLES_MAP.GER1, ROLES_MAP.SUP1] },
+      },
+      {
+        path: 'alocacao-operacional',
+        loadComponent: () =>
+          import('./components/alocacao-operacional/alocacao-operacional').then(
+            (a) => a.AlocacaoOperacional,
+          ),
+        canActivate: [roleGuard],
+        data: { roles: [ROLES_MAP.ASN1, ROLES_MAP.SUP1] },
       },
       {
         path: 'competencia-operacional',
@@ -34,20 +44,29 @@ export const routes: Routes = [
             (c) => c.CompetenciaOperacional,
           ),
         canActivate: [roleGuard],
-        data: { roles: [ROLES_MAP.ASN1, ROLES_MAP.ADN1] },
+        data: { roles: [ROLES_MAP.ASN1, ROLES_MAP.SUP1] },
+      },
+      {
+        path: 'competencia-setorial',
+        loadComponent: () =>
+          import('./components/competencia-setorial/competencia-setorial').then(
+            (c) => c.CompetenciaSetorial,
+          ),
+        canActivate: [roleGuard],
+        data: { roles: [ROLES_MAP.ASN1, ROLES_MAP.GER1] },
       },
       {
         path: 'dispensas',
         loadComponent: () => import('./components/dispensas/dispensas').then((d) => d.Dispensas),
         canActivate: [roleGuard],
-        data: { roles: [ROLES_MAP.ASN1, ROLES_MAP.ADN1] },
+        data: { roles: [ROLES_MAP.ASN1, ROLES_MAP.ADN1, ROLES_MAP.GER1, ROLES_MAP.SUP1] },
       },
       {
         path: 'penalidades',
         loadComponent: () =>
           import('./components/penalidades/penalidades').then((p) => p.Penalidades),
         canActivate: [roleGuard],
-        data: { roles: [ROLES_MAP.ASN1, ROLES_MAP.ADN1] },
+        data: { roles: [ROLES_MAP.ASN1, ROLES_MAP.ADN1, ROLES_MAP.GER1, ROLES_MAP.SUP1] },
       },
       //  ASSISTENCIA
       {
@@ -104,16 +123,6 @@ export const routes: Routes = [
         canActivate: [roleGuard],
         data: { roles: [ROLES_MAP.ASN1, ROLES_MAP.ADN1] },
       },
-      {
-        path: 'competencia-setorial',
-        loadComponent: () =>
-          import('./components/competencia-setorial/competencia-setorial').then(
-            (c) => c.CompetenciaSetorial,
-          ),
-        canActivate: [roleGuard],
-        data: { roles: [ROLES_MAP.ASN1, ROLES_MAP.ADN1] },
-      },
-
       //  ATIVOS
       {
         path: 'ativos',
@@ -146,20 +155,20 @@ export const routes: Routes = [
         loadComponent: () =>
           import('./components/informacoes/informacoes').then((i) => i.Informacoes),
         canActivate: [roleGuard],
-        data: { roles: [ROLES_MAP.ASN1, ROLES_MAP.ADN1] },
+        data: { roles: [ROLES_MAP.ASN1, ROLES_MAP.ADN1, ROLES_MAP.GER1, ROLES_MAP.SUP1] },
       },
       {
         path: 'trocar-senha',
         loadComponent: () =>
           import('./components/trocar-senha/trocar-senha').then((t) => t.TrocarSenha),
         canActivate: [roleGuard],
-        data: { roles: [ROLES_MAP.ASN1, ROLES_MAP.ADN1] },
+        data: { roles: [ROLES_MAP.ASN1, ROLES_MAP.ADN1, ROLES_MAP.GER1, ROLES_MAP.SUP1] },
       },
       {
         path: 'trocar-pin',
         loadComponent: () => import('./components/trocar-pin/trocar-pin').then((t) => t.TrocarPin),
         canActivate: [roleGuard],
-        data: { roles: [ROLES_MAP.ASN1, ROLES_MAP.ADN1] },
+        data: { roles: [ROLES_MAP.ASN1, ROLES_MAP.ADN1, ROLES_MAP.GER1, ROLES_MAP.SUP1] },
       },
       //  Adicione aqui as outras subrotas declaradas no MenuService
       {

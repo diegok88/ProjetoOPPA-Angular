@@ -1,0 +1,69 @@
+<div class="container-operation-filter-principal">
+  @if (carregando()) {
+    <div class="operation-list-loading">
+      <mat-spinner diameter="50"></mat-spinner> 
+    </div>
+  } @else if (resultado().dados.length) {
+    <table mat-table [dataSource]="resultado().dados" class="tabela-filter-pagination">
+      <ng-container matColumnDef="codigo">
+        <th mat-header-cell *matHeaderCellDef>Codigo</th>
+        <td mat-cell *matCellDef="let element">{{ element?.codigo }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="operadorId">
+        <th mat-header-cell *matHeaderCellDef>Operador</th>
+        <td mat-cell *matCellDef="let element">
+          @if (element?.operador; as operador) {
+            {{ operador.nome }} - {{ operador.cracha }}
+          } @else {
+            SEM ALOCAÇÃO
+          }
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="tagAtivoId">
+        <th mat-header-cell *matHeaderCellDef>Tag Ativo</th>
+        <td mat-cell *matCellDef="let element">
+          {{ element?.tagAtivo?.descricao }} - {{ element?.tagAtivo?.ativo?.descricao }}
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="condicao">
+        <th mat-header-cell *matHeaderCellDef>Condição</th>
+        <td mat-cell *matCellDef="let element">
+          <span class="badge" [ngClass]="classeCondicao(element?.condicao)">
+            {{ element?.condicao }}
+          </span>
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="situacao">
+        <th mat-header-cell *matHeaderCellDef>Situação</th>
+        <td mat-cell *matCellDef="let element">
+          <span class="badge" [ngClass]="classeSituacao(element?.situacao)">
+            {{ element?.situacao }}
+          </span>
+        </td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+    </table>
+
+    <mat-paginator
+      [length]="resultado().total"
+      [pageIndex]="resultado().pagina - 1"
+      [pageSize]="resultado().tamanho"
+      [pageSizeOptions]="[10]"
+      [hidePageSize]="true"
+      [showFirstLastButtons]="false"
+      (page)="onPage($event)"
+      aria-label="Selecionar página"
+    ></mat-paginator>
+  } @else {
+    <div class="operation-list-empty">
+      <img class="image-list" src="images/mystery.png" alt="Vazia" />
+      <span class="text-list-empty">Lista Vazia!</span>
+    </div>
+  }
+</div>

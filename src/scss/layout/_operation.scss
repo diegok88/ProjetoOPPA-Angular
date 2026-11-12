@@ -25,7 +25,6 @@
   box-sizing: border-box;
 }
 
-
 .container-operation-list {
   display: grid;
   grid-template-rows: auto 1fr;
@@ -37,6 +36,39 @@
   border-radius: 10px;
   padding: 10px;
 }
+
+/* APLICADO NA LISTA: 
+ - ALOCAÇÃO OPERACIONAL
+ - TAG ATIVOS 
+*/
+app-list-alocacao-operacional,
+app-list-tag-ativos {
+  height: 100%;
+  width: 100%;
+}
+
+.container-operation-table {
+  height: 100%;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  width: 30%;
+  min-width: 400px;
+  border: 2px solid var(--color-white);
+  border-radius: 10px;
+  padding: 0 10px;
+}
+
+.container-operation-table-header {
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 2px solid var(--color-white);
+}
+/* ------------------------------------------------ */
 
 .container-operation-action {
   width: 100%;

@@ -308,7 +308,6 @@ export class FormDispensas {
   private verificarRegistros(inicial: string, final: string) {
     const dataInicial = this.dataParaIso(inicial);
     const dataFinal = this.dataParaIso(final);
-    console.log(dataInicial, ' | ', dataFinal, ' | ', this.isAlerta());
     const query = `dataInicial=${dataInicial}&dataFinal=${dataFinal}`;
     return this.dispensaService.verificarDatas(query);
   }
@@ -392,7 +391,6 @@ export class FormDispensas {
         operacao: 'Operação da dispensa: ',
         dados: `Penalidades: ${alerta.penalidade} e Dispensas: ${alerta.dispensa}`,
       });
-      console.log('alerta');
       this.isAlerta.set(true);
       return;
     } else if (!this.isAlerta() && !temConflito) {

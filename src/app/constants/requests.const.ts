@@ -1,6 +1,7 @@
 export const RequestHttp = {
   auth: 'http://localhost:3000/auth',
   usuario: 'http://localhost:3000/usuario',
+  alocacao_operacional: 'http://localhost:3000/alocacao',
   dispensas: 'http://localhost:3000/dispensas',
   penalidades: 'http://localhost:3000/penalidades',
   perfil: 'http://localhost:3000/perfil',
@@ -14,4 +15,5 @@ export const RequestHttp = {
   ativos: 'http://localhost:3000/ativo',
   tag_ativo: 'http://localhost:3000/tag-ativo',
   auditoria: 'http://localhost:3000/auditoria',
+  gerador_escala: 'http://localhost:3000/gerador-escala',
 };

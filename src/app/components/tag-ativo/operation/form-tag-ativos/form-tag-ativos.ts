@@ -57,6 +57,11 @@ import { TagAtivosService } from '../../../../services/tag-ativo.service';
 const CARACTERES_PERMITIDOS = /^[0-9a-zA-ZÀ-ÿ ]$/;
 const REGEX_SANITIZACAO = /[^0-9a-zA-ZÀ-ÿ ]/g;
 
+interface ItemTagAtivo {
+  operacao: OperationType;
+  item?: string;
+}
+
 @Component({
   selector: 'app-form-tag-ativos',
   imports: [
@@ -89,7 +94,7 @@ export class FormTagAtivos implements OnInit {
   public operacaoAtual = input<OperationType>();
   public registroAtual = input<RecordType>();
   public buscar = input<TagAtivosModel>(INICIALIZAR_TAGATIVOS_ENTITY());
-  public onMudarOperacao = output<OperationType>();
+  public onMudarOperacao = output<ItemTagAtivo>();
 
   /* MODELO DE ENTRADA DE DADOS */
   protected tagAtivosModel = signal<TagAtivosForm>(INICIALIZAR_TAGATIVOS_FORMS());
@@ -270,6 +275,9 @@ export class FormTagAtivos implements OnInit {
     const ativo = this.listarAtivos().find((a) => a.id === this.tagAtivosModel().ativoId);
     const desAtivo = `${ativo?.descricao} - ${ativo?.modelo}`;
 
+    const operacaoInicial: ItemTagAtivo = { operacao: OperationMap.INICIAL, item: ativo?.id };
+    const operacaoRegistro: ItemTagAtivo = { operacao: OperationMap.REGISTRO };
+
     if (this.isFormValid() && !this.isAtualizar()) {
       this.formSubmitted.set(true);
     }
@@ -306,7 +314,7 @@ export class FormTagAtivos implements OnInit {
         .subscribe((confirmado) => {
           if (confirmado === 'finalizado') {
             this.resetForm();
-            this.onMudarOperacao.emit(OperationMap.INICIAL);
+            this.onMudarOperacao.emit(operacaoInicial);
             this.carregar().subscribe();
             this.carregarContador().subscribe();
             this.finalizarService.finalizar({
@@ -341,7 +349,7 @@ export class FormTagAtivos implements OnInit {
         .subscribe((confirmado) => {
           if (confirmado === 'finalizado') {
             this.resetForm();
-            this.onMudarOperacao.emit(OperationMap.REGISTRO);
+            this.onMudarOperacao.emit(operacaoRegistro);
             this.carregar().subscribe();
             this.finalizarService.finalizar({
               ...FINALIZAR_SUCESSO,

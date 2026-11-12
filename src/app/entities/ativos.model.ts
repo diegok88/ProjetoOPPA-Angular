@@ -1,5 +1,3 @@
-import { EmpresaModel } from './empresa.model';
-
 /* MODELO DA ENTIDADE */
 export interface AtivosModel {
   id?: string;

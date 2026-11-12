@@ -5,7 +5,11 @@
     Clique aqui
   </button>
   <div class="operation-initial-data">
-    <mat-card class="initial-totals" appearance="outlined">
+    <mat-card
+      class="initial-totals"
+      appearance="outlined"
+      (click)="onFiltrarOperacao(filtroTagAtivo.TOTAIS.valor)"
+    >
       <mat-card-header>
         <div class="container-card-icon totals">
           <mat-icon fontSet="material-symbols-outlined">List_Alt</mat-icon>
@@ -14,7 +18,11 @@
         <mat-card-subtitle>{{ contador()?.total }}</mat-card-subtitle>
       </mat-card-header>
     </mat-card>
-    <mat-card class="initial-active" appearance="outlined">
+    <mat-card
+      class="initial-active"
+      appearance="outlined"
+      (click)="onFiltrarOperacao(filtroTagAtivo.ATIVOS.valor)"
+    >
       <mat-card-header>
         <div class="container-card-icon active">
           <mat-icon fontSet="material-symbols-outlined">Verified</mat-icon>
@@ -23,7 +31,11 @@
         <mat-card-subtitle>{{ contador()?.ativos }}</mat-card-subtitle>
       </mat-card-header>
     </mat-card>
-    <mat-card class="initial-deactive" appearance="outlined">
+    <mat-card
+      class="initial-deactive"
+      appearance="outlined"
+      (click)="onFiltrarOperacao(filtroTagAtivo.INATIVOS.valor)"
+    >
       <mat-card-header>
         <div class="container-card-icon deactive">
           <mat-icon fontSet="material-symbols-outlined">Release_Alert</mat-icon>

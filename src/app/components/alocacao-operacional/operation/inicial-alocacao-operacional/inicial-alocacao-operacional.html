@@ -1,0 +1,112 @@
+<section class="container-operation-initial-four">
+  <img class="operation-initial-img" src="images/calendar.png" alt="Penalidades" />
+  <span class="operation-initial-text">Consulte ou Selecione o Filtro suas Dispensas!</span>
+  <div class="operation-initial-data-four">
+    <mat-card
+      class="initial-totals-four"
+      appearance="outlined"
+      (click)="onFiltrarOperacao(filtroDispensa.TOTAIS.valor)"
+    >
+      <mat-card-header>
+        <div class="container-card-icon-four totals">
+          <mat-icon fontSet="material-symbols-outlined">List_Alt</mat-icon>
+        </div>
+        <mat-card-title>Total</mat-card-title>
+        <mat-card-subtitle>{{ contador()?.total }}</mat-card-subtitle>
+      </mat-card-header>
+    </mat-card>
+    <mat-card
+      class="initial-completed-four"
+      appearance="outlined"
+      (click)="onFiltrarOperacao(filtroDispensa.ACEITO.valor)"
+    >
+      <mat-card-header>
+        <div class="container-card-icon-four completed">
+          <mat-icon fontSet="material-symbols-outlined">Sunny</mat-icon>
+        </div>
+        <mat-card-title>Aceito</mat-card-title>
+        <mat-card-subtitle>{{ contador()?.aceito }}</mat-card-subtitle>
+      </mat-card-header>
+    </mat-card>
+    <mat-card
+      class="initial-execution-four"
+      appearance="outlined"
+      (click)="onFiltrarOperacao(filtroDispensa.AGUARDANDO.valor)"
+    >
+      <mat-card-header>
+        <div class="container-card-icon-four execution">
+          <mat-icon fontSet="material-symbols-outlined">Schedule</mat-icon>
+        </div>
+        <mat-card-title>Aguardando</mat-card-title>
+        <mat-card-subtitle>{{ contador()?.aguardando }}</mat-card-subtitle>
+      </mat-card-header>
+    </mat-card>
+    <mat-card
+      class="initial-cancel-four"
+      appearance="outlined"
+      (click)="onFiltrarOperacao(filtroDispensa.RECUSADO.valor)"
+    >
+      <mat-card-header>
+        <div class="container-card-icon-four cancel">
+          <mat-icon fontSet="material-symbols-outlined">Clinical_Notes</mat-icon>
+        </div>
+        <mat-card-title>Recusado</mat-card-title>
+        <mat-card-subtitle>{{ contador()?.recusado }}</mat-card-subtitle>
+      </mat-card-header>
+    </mat-card>
+  </div>
+  <div class="operation-initial-data-four">
+    <mat-card
+      class="initial-totals-four"
+      appearance="outlined"
+      (click)="onFiltrarOperacao(filtroDispensa.DISPONIVEL.valor)"
+    >
+      <mat-card-header>
+        <div class="container-card-icon-four totals">
+          <mat-icon fontSet="material-symbols-outlined">Pending</mat-icon>
+        </div>
+        <mat-card-title>Disponível</mat-card-title>
+        <mat-card-subtitle>{{ contador()?.disponivel }}</mat-card-subtitle>
+      </mat-card-header>
+    </mat-card>
+    <mat-card
+      class="initial-completed-four"
+      appearance="outlined"
+      (click)="onFiltrarOperacao(filtroDispensa.ALOCADO.valor)"
+    >
+      <mat-card-header>
+        <div class="container-card-icon-four completed">
+          <mat-icon fontSet="material-symbols-outlined">Verified</mat-icon>
+        </div>
+        <mat-card-title>Alocado</mat-card-title>
+        <mat-card-subtitle>{{ contador()?.alocado }}</mat-card-subtitle>
+      </mat-card-header>
+    </mat-card>
+    <mat-card
+      class="initial-execution-four"
+      appearance="outlined"
+      (click)="onFiltrarOperacao(filtroDispensa.INDISPONIVEL.valor)"
+    >
+      <mat-card-header>
+        <div class="container-card-icon-four execution">
+          <mat-icon fontSet="material-symbols-outlined">Sync</mat-icon>
+        </div>
+        <mat-card-title>Indisponível</mat-card-title>
+        <mat-card-subtitle>{{ contador()?.indisponivel }}</mat-card-subtitle>
+      </mat-card-header>
+    </mat-card>
+    <mat-card
+      class="initial-cancel-four"
+      appearance="outlined"
+      (click)="onFiltrarOperacao(filtroDispensa.FINALIZADO.valor)"
+    >
+      <mat-card-header>
+        <div class="container-card-icon-four cancel">
+          <mat-icon fontSet="material-symbols-outlined">Release_Alert</mat-icon>
+        </div>
+        <mat-card-title>Finalizado</mat-card-title>
+        <mat-card-subtitle>{{ contador()?.finalizado }}</mat-card-subtitle>
+      </mat-card-header>
+    </mat-card>
+  </div>
+</section>

@@ -21,7 +21,7 @@ export class DashboardUser {
   protected activeSubmenu = signal<string | null>(null);
 
   // VARIAVEL DO SIDEBAR
-  protected isSidebarCollapsed = signal<boolean>(true);
+  protected isSidebarCollapsed = signal<boolean>(true); 
 
   // FUNÇÃO DE ABERTURA E FECHAMENTO DO SUBMENUS DO SIDEBAR MANUALMENTE
   protected toggleSubmenu(chave: string | undefined, event: Event): void {

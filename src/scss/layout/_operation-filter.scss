@@ -30,3 +30,47 @@
   justify-content: center;
   align-items: center;
 }
+
+.badge {
+  padding: 2px 10px;
+  border-radius: 10px;
+}
+
+/* Condição */
+.badge-aceito {
+  background-color: var(--color-green);
+}
+.badge-recusado {
+  background-color: var(--color-red);
+}
+.badge-aguardando {
+  background-color: var(--color-yellow);
+}
+.badge-dispensado {
+  background-color: var(--color-orange);
+}
+.badge-indisponibilidade {
+  background-color: var(--color-purple);
+}
+
+/* Situação */
+.badge-disponivel {
+  background-color: var(--color-yellow);
+}
+.badge-alocado {
+  background-color: var(--color-green);
+}
+.badge-indisponivel {
+  background-color: var(--color-purple);
+}
+.badge-finalizado {
+  background-color: var(--color-red);
+}
+
+/* Status */
+.badge-ativos {
+  background-color: var(--color-green);
+}
+.badge-inativos {
+  background-color: var(--color-purple);
+}

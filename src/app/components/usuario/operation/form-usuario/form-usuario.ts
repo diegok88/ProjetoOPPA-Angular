@@ -96,7 +96,6 @@ export class FormUsuario {
 
   /* SERVIÇO DE COMUNICAÇÃO COM O BACKEND */
   private usuarioService = inject(UsuarioService);
-  private gestorService = inject(GestorService);
   private empresaService = inject(EmpresaService);
   private perfilService = inject(PerfilService);
   private authService = inject(AuthService);

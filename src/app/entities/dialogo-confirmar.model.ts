@@ -31,6 +31,12 @@ export const CONFIRMAR_EXECUCAO = {
   mensagem: 'Deseja confirmar a execução novamente',
 };
 
+export const CONFIRMAR_FINALIZAR = {
+  icone: '/icons/add_circle_84.png',
+  titulo: 'Finalizar',
+  mensagem: 'Deseja confirmar a finalização',
+};
+
 export const CONFIRMAR_ATIVAR = {
   icone: '/icons/add_circle_84.png',
   titulo: 'Ativar',
@@ -41,6 +47,12 @@ export const CONFIRMAR_INATIVAR = {
   icone: '/icons/add_circle_84.png',
   titulo: 'Inativar',
   mensagem: 'Deseja confirmar o inativação',
+};
+
+export const CONFIRMAR_INDISPONIVEL = {
+  icone: '/icons/add_circle_84.png',
+  titulo: 'Indisponibilizar',
+  mensagem: 'Deseja confirmar o indisponilidade',
 };
 
 export const CONFIRMAR_ELIMINAR = {

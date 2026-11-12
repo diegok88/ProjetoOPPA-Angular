@@ -267,3 +267,48 @@ export const DataProcessDispensas: ConfigProcess[] = [
     botao: 'Retomar',
   },
 ];
+
+export const DataProcessAlocacao: ConfigProcess[] = [
+  {
+    id: 1,
+    processo: 'inativar',
+    imagem: 'images/prohibited.png',
+    mensagem: 'Deseja inativar a Alocação Operacional',
+    botao: 'Inativar',
+  },
+  {
+    id: 2,
+    processo: 'ativar',
+    imagem: 'images/accept.png',
+    mensagem: 'Deseja ativar a Alocação Operacional',
+    botao: 'Ativar',
+  },
+  {
+    id: 3,
+    processo: 'eliminar',
+    imagem: 'images/trash.png',
+    mensagem: 'Deseja eliminar a Alocação Operacional',
+    botao: 'Eliminar',
+  },
+  {
+    id: 4,
+    processo: 'cancelar',
+    imagem: 'images/review.png',
+    mensagem: 'Deseja cancelar a Alocação Operacional',
+    botao: 'Cancelar',
+  },
+  {
+    id: 5,
+    processo: 'retomar',
+    imagem: 'images/thumb-up.png',
+    mensagem: 'Deseja retomar a Alocação Operacional',
+    botao: 'Retomar',
+  },
+  {
+    id: 6,
+    processo: 'finalizar',
+    imagem: 'images/thumb-up.png',
+    mensagem: 'Deseja finalizar a Alocação Operacional',
+    botao: 'Finalizar',
+  },
+];

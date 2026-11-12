@@ -3,11 +3,10 @@
     <h2 class="operacao-h2">Tags de Ativos</h2>
   </section>
   <section class="container-operation-main">
-    <div class="container-operation-list">
-      <span>Lista de Tags</span>
+    <div class="container-operation-table">
       <app-list-tag-ativos
-        [listar]="listar()"
-        (abrirRegistro)="mudarOperacao(operationMap.REGISTRO, $event)"
+        [listarAtivos]="listarAtivos()"
+        (abrirRegistro)="mudarOperacao($event)"
       ></app-list-tag-ativos>
     </div>
     <div class="container-operation-action">
@@ -16,32 +15,51 @@
           @if (contador(); as contagem) {
             <app-inicial-tag-ativos
               [contador]="contagem"
-              (abrirCadastro)="mudarOperacao(operationMap.CADASTRAR)"
+              (tipoFiltro)="mudarFiltro($event)"
+              (abrirFiltro)="mudarOperacao($event)"
+              (abrirCadastro)="mudarOperacao($event)"
             ></app-inicial-tag-ativos>
           }
         }
-        @case ('cadastrar') {
+        @case ('filtrar') {
           <section class="container-operation-signup">
             <div class="container-operation-action-header">
-              <span>Cadastrar Tag</span>
+              <span>Filtrar Tag Ativo: {{ exibirFiltroTag(filtroEstado()) }}</span>
               <img
                 class="container-operation-back"
                 src="icons/arrow_circle_left.png"
                 alt="Voltar"
-                (click)="mudarOperacao(operationMap.INICIAL)"
+                (click)="voltar()"
+              />
+            </div>
+            <app-filter-tag-ativos
+              [tipoFiltro]="filtroEstado()"
+              (abrirRegistro)="mudarOperacao($event)"
+            ></app-filter-tag-ativos>
+          </section>
+        }
+        @case ('cadastrar') {
+          <section class="container-operation-signup">
+            <div class="container-operation-action-header">
+              <span>Cadastrar Tag Ativo</span>
+              <img
+                class="container-operation-back"
+                src="icons/arrow_circle_left.png"
+                alt="Voltar"
+                (click)="voltar()"
               />
             </div>
             <app-form-tag-ativos
               [operacaoAtual]="operacaoEstado()"
               [registroAtual]="registroEstado()"
-              (onMudarOperacao)="mudarOperacao(operationMap.INICIAL)"
+              (onMudarOperacao)="mudarOperacao($event)"
             ></app-form-tag-ativos>
           </section>
         }
         @case ('registro') {
           <section class="container-operation-register">
             <div class="container-operation-register-toggle">
-              @if (buscar(); as dado) {
+              @if (buscarTagAtivo(); as dado) {
                 <app-toogle
                   [statusEntity]="dado.status"
                   [onRegistroAtual]="registroEstado()"
@@ -54,16 +72,12 @@
                 @case ('informacao') {
                   <div class="container-operation-register">
                     <div class="container-operation-action-header">
-                      <span>Dados da Tag</span>
-                      <button
-                        mat-icon-button
-                        color="accent"
-                        (click)="mudarOperacao(operationMap.INICIAL)"
-                      >
+                      <span>Dados da Tag Ativo: {{ tagSelecionado() }}</span>
+                      <button mat-icon-button color="accent" (click)="voltar()">
                         <mat-icon fontSet="material-symbols-outlined">arrow_circle_left</mat-icon>
                       </button>
                     </div>
-                    @if (buscar(); as dado) {
+                    @if (buscarTagAtivo(); as dado) {
                       <app-info-tag-ativos [info]="dado"></app-info-tag-ativos>
                     }
                   </div>
@@ -71,21 +85,17 @@
                 @case ('atualizar') {
                   <div class="container-operation-register">
                     <div class="container-operation-action-header">
-                      <span>Atualizar a Tag</span>
-                      <button
-                        mat-icon-button
-                        color="accent"
-                        (click)="mudarOperacao(operationMap.INICIAL)"
-                      >
+                      <span>Atualizar a Tag Ativo: {{ tagSelecionado() }}</span>
+                      <button mat-icon-button color="accent" (click)="voltar()">
                         <mat-icon fontSet="material-symbols-outlined">arrow_circle_left</mat-icon>
                       </button>
                     </div>
-                    @if (buscar(); as dado) {
+                    @if (buscarTagAtivo(); as dado) {
                       <app-form-tag-ativos
                         [operacaoAtual]="operacaoEstado()"
                         [registroAtual]="registroEstado()"
                         [buscar]="dado"
-                        (onMudarOperacao)="mudarOperacao($event, dado.id)"
+                        (onMudarOperacao)="mudarOperacao($event)"
                       ></app-form-tag-ativos>
                     }
                   </div>
@@ -93,22 +103,17 @@
                 @case ('status') {
                   <div class="container-operation-register">
                     <div class="container-operation-action-header">
-                      <span>Inativar a Tag</span>
-                      <button
-                        mat-icon-button
-                        color="accent"
-                        (click)="mudarOperacao(operationMap.INICIAL)"
-                      >
+                      <span>Inativar a Tag Ativo: {{ tagSelecionado() }}</span>
+                      <button mat-icon-button color="accent" (click)="voltar()">
                         <mat-icon fontSet="material-symbols-outlined">arrow_circle_left</mat-icon>
                       </button>
                     </div>
-                    @if (buscar(); as dado) {
+                    @if (buscarTagAtivo(); as dado) {
                       <app-process-tag-ativos
-                        [authorization]="initialAuthorization()"
                         [operacaoAtual]="operacaoEstado()"
                         [registroAtual]="registroEstado()"
                         [buscar]="dado"
-                        (onMudarOperacao)="mudarOperacao($event, dado.id)"
+                        (onMudarOperacao)="mudarOperacao($event)"
                       ></app-process-tag-ativos>
                     }
                   </div>
@@ -116,22 +121,17 @@
                 @case ('eliminar') {
                   <div class="container-operation-register">
                     <div class="container-operation-action-header">
-                      <span>Eliminar a Tag</span>
-                      <button
-                        mat-icon-button
-                        color="accent"
-                        (click)="mudarOperacao(operationMap.INICIAL)"
-                      >
+                      <span>Eliminar a Tag Ativo: {{ tagSelecionado() }}</span>
+                      <button mat-icon-button color="accent" (click)="voltar()">
                         <mat-icon fontSet="material-symbols-outlined">arrow_circle_left</mat-icon>
                       </button>
                     </div>
-                    @if (buscar(); as dado) {
+                    @if (buscarTagAtivo(); as dado) {
                       <app-process-tag-ativos
-                        [authorization]="initialAuthorization()"
                         [operacaoAtual]="operacaoEstado()"
                         [registroAtual]="registroEstado()"
                         [buscar]="dado"
-                        (onMudarOperacao)="mudarOperacao($event, dado.id)"
+                        (onMudarOperacao)="mudarOperacao($event)"
                       ></app-process-tag-ativos>
                     }
                   </div>
@@ -139,18 +139,12 @@
                 @case ('auditoria') {
                   <div class="container-operation-register">
                     <div class="container-operation-action-header">
-                      <span>Auditoria da Tag</span>
-                      <button
-                        mat-icon-button
-                        color="accent"
-                        (click)="mudarOperacao(operationMap.INICIAL)"
-                      >
+                      <span>Auditoria da Tag Ativo: {{ tagSelecionado() }}</span>
+                      <button mat-icon-button color="accent" (click)="voltar()">
                         <mat-icon fontSet="material-symbols-outlined">arrow_circle_left</mat-icon>
                       </button>
                     </div>
-                    <app-audit-tag-ativos
-                      [listarAuditoria]="listarAuditoria()"
-                    ></app-audit-tag-ativos>
+                    <app-auditoria [listarAuditoria]="listarAuditoria()"></app-auditoria>
                   </div>
                 }
               }

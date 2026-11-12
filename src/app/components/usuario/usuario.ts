@@ -11,7 +11,6 @@ import {
   RecordType,
 } from '../../constants/operation-map.const';
 import { INICIALIZAR_AUDITORIA_ENTITY } from '../../constants/inicialize-auditoria.const';
-import { AuditUsuario } from './operation/audit-usuario/audit-usuario';
 import { FormUsuario } from './operation/form-usuario/form-usuario';
 import { InfoUsuario } from './operation/info-usuario/info-usuario';
 import { InicialUsuario } from './operation/inicial-usuario/inicial-usuario';
@@ -84,7 +83,7 @@ export class Usuario implements OnInit, OnDestroy {
   /* FUNÇÃO DE CARREGAMENTO DE LISTA */
   private carregarGestor() {
     const incluir = 'colaborador_parcial';
-    const query = `incluir=${incluir}&gestor=${true}`;
+    const query = `incluir=${incluir}&status=${true}&gestor=${true}`;
     return this.gestorService.listar(query);
   }
 

@@ -293,7 +293,7 @@ export class FormCompetenciaOperacional {
       .confirmar({
         ...CONFIRMAR_INATIVAR,
         entidade: 'competência operacional',
-        dados: ` - Ativo: ${dado.ativo?.nome.toUpperCase()}`,
+        dados: ` - Ativo: ${dado.ativo?.descricao.toUpperCase()}`,
         acao: () => this.competenciaOperacionalService.inativar(dado.id!),
       })
       .subscribe((confirmado) => {
@@ -303,20 +303,20 @@ export class FormCompetenciaOperacional {
           this.finalizarService.finalizar({
             ...FINALIZAR_SUCESSO,
             operacao: 'Inativação da Competência Setorial',
-            dados: ` - Ativo: ${dado.ativo?.nome.toUpperCase()}`,
+            dados: ` - Ativo: ${dado.ativo?.descricao.toUpperCase()}`,
           });
         } else if (confirmado === 'erro') {
           this.finalizarService.finalizar({
             ...FINALIZAR_ERRO,
             operacao: 'Inativação da Competência Setorial',
-            dados: ` - Ativo: ${dado.ativo?.nome.toUpperCase()}`,
+            dados: ` - Ativo: ${dado.ativo?.descricao.toUpperCase()}`,
             erros: this.finalizarService.ultimosErros(),
           });
         } else {
           this.finalizarService.finalizar({
             ...FINALIZAR_CANCELAR,
             operacao: 'Inativação da Competência Setorial',
-            dados: ` - Ativo: ${dado.ativo?.nome.toUpperCase()}`,
+            dados: ` - Ativo: ${dado.ativo?.descricao.toUpperCase()}`,
           });
         }
       });

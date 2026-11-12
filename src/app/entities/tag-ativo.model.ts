@@ -18,6 +18,19 @@ export interface TagAtivosForm {
   senha: string;
 }
 
+export interface QueryTagAtivos {
+  setorId: string;
+}
+
+/* FILTROS DE BUSCA */
+export const FiltroTagAtivos = {
+  TOTAIS: { valor: 'TOTAIS', label: 'TOTAIS' },
+  ATIVOS: { valor: 'ATIVOS', label: 'ATIVOS' },
+  INATIVOS: { valor: 'INATIVOS', label: 'INATIVOS' },
+} as const;
+
+export type FiltroTagAtivosType = (typeof FiltroTagAtivos)[keyof typeof FiltroTagAtivos]['valor'];
+
 /* CONSTANTE DOS CAMPOS DA ENTIDADE */
 export const CamposTagAtivos: (keyof TagAtivosForm)[] = ['ativoId', 'senha'];
 
@@ -101,3 +114,9 @@ export function getErrorTagAtivosMessage(error: ErrorTagAtivosType): string {
       return '';
   }
 }
+
+export const CLASSE_STATUS: Record<FiltroTagAtivosType, string> = {
+  [FiltroTagAtivos.ATIVOS.valor]: 'badge-ativos',
+  [FiltroTagAtivos.INATIVOS.valor]: 'badge-inativos', 
+  [FiltroTagAtivos.TOTAIS.valor]: '',
+};

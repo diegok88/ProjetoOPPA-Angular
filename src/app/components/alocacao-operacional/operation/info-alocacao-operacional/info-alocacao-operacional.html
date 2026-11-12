@@ -1,0 +1,75 @@
+<mat-list>
+  <mat-list-item>
+    <span matListItemTitle>
+      <p class="list-label">Código:</p>
+      <p class="list-data">{{ info().codigo }}</p>
+    </span>
+  </mat-list-item>
+
+  <mat-list-item>
+    <span matListItemTitle>
+      <p class="list-label">Status:</p>
+      <p class="list-data">{{ info().status ? 'Ativo' : 'Inativo' }}</p>
+    </span>
+  </mat-list-item>
+
+  <mat-list-item>
+    <span matListItemTitle>
+      <p class="list-label">Ativo:</p>
+      <p class="list-data">
+        {{ info().tagAtivo?.ativo?.descricao }} - {{ info().tagAtivo?.ativo?.modelo }}
+      </p>
+    </span>
+  </mat-list-item>
+
+  <mat-list-item>
+    <span matListItemTitle>
+      <p class="list-label">Operador:</p>
+      @if (info().operador; as operador) {
+        <p class="list-data">{{ operador.nome }} - {{ operador.cracha }}</p>
+      } @else {
+        <p class="list-data">Sem alocação</p>
+      }
+    </span>
+  </mat-list-item>
+
+  <mat-list-item>
+    <span matListItemTitle>
+      <p class="list-label">Situação:</p>
+      @if (info().situacao; as situacao) {
+        <p class="list-data">{{ exibirSituacaoAlocacao(situacao) }}</p>
+      } @else {
+        <p class="list-data">NÃO INFORMADO</p>
+      }
+    </span>
+  </mat-list-item>
+
+  <mat-list-item>
+    <span matListItemTitle>
+      <p class="list-label">Condição:</p>
+      @if (info().condicao; as condicao) {
+        <p class="list-data">{{ exibirCondicaoAlocacao(condicao) }}</p>
+      } @else {
+        <p class="list-data">NÃO INFORMADO</p>
+      }
+    </span>
+  </mat-list-item>
+
+  <mat-list-item>
+    <span matListItemTitle>
+      <p class="list-label">Data Alocação:</p>
+      <p class="list-data">
+        {{ (info().alocadoEm | date: 'dd/MM/yyyy') || 'Sem data de alocação' }}
+      </p>
+    </span>
+  </mat-list-item>
+
+  <mat-list-item>
+    <span matListItemTitle>
+      <p class="list-label">Data Finalização:</p>
+      <p class="list-data">
+        {{ (info().finalizadoEm | date: 'dd/MM/yyyy') || 'Sem data de finalização' }}
+      </p>
+    </span>
+  </mat-list-item>
+</mat-list>

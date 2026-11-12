@@ -1,0 +1,121 @@
+<div class="container-operation">
+  <section class="container-operation-header">
+    <h2 class="operacao-h2">Alocação Operacional</h2>
+  </section>
+  <section class="container-operation-main">
+    <div class="container-operation-table">
+      <app-list-alocacao-operacional
+        [listar]="listarCompSet()"
+        (abrirRegistro)="mudarOperacao($event)"
+      ></app-list-alocacao-operacional>
+    </div>
+    <div class="container-operation-action">
+      @switch (operacaoEstado()) {
+        @case ('inicial') {
+          @if (contador(); as contagem) {
+            <app-inicial-alocacao-operacional
+              [contador]="contagem"
+              (tipoFiltro)="mudarFiltro($event)"
+              (abrirFiltro)="mudarOperacao($event)"
+            ></app-inicial-alocacao-operacional>
+          }
+        }
+        @case ('filtrar') {
+          <section class="container-operation-signup">
+            <div class="container-operation-action-header">
+              <span>Filtrar Alocação Operacional: {{ exibirFiltroAlocacao(filtroEstado()) }}</span>
+              <img
+                class="container-operation-back"
+                src="icons/arrow_circle_left.png"
+                alt="Voltar"
+                (click)="voltar()"
+              />
+            </div>
+            <app-filter-alocacao-operacional
+              [tipoFiltro]="filtroEstado()"
+              (abrirRegistro)="mudarOperacao($event)"
+            ></app-filter-alocacao-operacional>
+          </section>
+        }
+        @case ('cadastrar') {
+          <section class="container-operation-signup">
+            <div class="container-operation-action-header">
+              <span>Alocação do Ativo Tag: {{ alocacaoSelecionado() }}</span>
+              <img
+                class="container-operation-back"
+                src="icons/arrow_circle_left.png"
+                alt="Voltar"
+                (click)="voltar()"
+              />
+            </div>
+            @if (buscarAlocacaoOperacional(); as dados) { 
+              <app-form-alocacao-operacional
+                [operacaoAtual]="operacaoEstado()"
+                [alocacao]="dados"
+                (onMudarOperacao)="mudarOperacao($event)"
+              ></app-form-alocacao-operacional>
+            }
+          </section>
+        }
+        @case ('registro') {
+          <section class="container-operation-register">
+            <div class="container-operation-register-toggle">
+              @if (buscarAlocacaoOperacional(); as dado) {
+                <app-toggle-sup
+                  [onRegistroAtual]="registroEstado()"
+                  (onMudarRegistro)="mudarRegistro($event)"
+                ></app-toggle-sup>
+              }
+            </div>
+            <div class="container-operation-separated">
+              @switch (registroEstado()) {
+                @case ('informacao') {
+                  <div class="container-operation-register">
+                    <div class="container-operation-action-header">
+                      <span>Dados da Alocação do Ativo Tag: {{ alocacaoSelecionado() }}</span>
+                      <button mat-icon-button color="accent" (click)="voltar()">
+                        <mat-icon fontSet="material-symbols-outlined">arrow_circle_left</mat-icon>
+                      </button>
+                    </div>
+                    @if (buscarAlocacaoOperacional(); as dado) {
+                      <app-info-alocacao-operacional [info]="dado"></app-info-alocacao-operacional>
+                    }
+                  </div>
+                }
+                @case ('situacao') {
+                  <div class="container-operation-register">
+                    <div class="container-operation-action-header">
+                      <span>Situação da Alocação do Ativo Tag: {{ alocacaoSelecionado() }}</span>
+                      <button mat-icon-button color="accent" (click)="voltar()">
+                        <mat-icon fontSet="material-symbols-outlined">arrow_circle_left</mat-icon>
+                      </button>
+                    </div>
+                    @if (buscarAlocacaoOperacional(); as dados) {
+                      <app-process-alocacao-operacional
+                        [operacaoAtual]="operacaoEstado()"
+                        [registroAtual]="registroEstado()"
+                        [buscar]="dados"
+                        (onMudarOperacao)="mudarOperacao($event)"
+                      ></app-process-alocacao-operacional>
+                    }
+                  </div>
+                }
+                @case ('auditoria') {
+                  <div class="container-operation-register">
+                    <div class="container-operation-action-header">
+                      <span>Auditoria da Alocação do Ativo Tag: {{ alocacaoSelecionado() }}</span>
+                      <button mat-icon-button color="accent" (click)="voltar()">
+                        <mat-icon fontSet="material-symbols-outlined">arrow_circle_left</mat-icon>
+                      </button>
+                    </div>
+                    <app-auditoria [listarAuditoria]="listarAuditoria()"></app-auditoria>
+                  </div>
+                }
+              }
+            </div>
+          </section>
+        }
+      }
+    </div>
+  </section>
+</div>
