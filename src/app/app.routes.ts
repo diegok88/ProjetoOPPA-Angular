@@ -13,7 +13,7 @@ export const routes: Routes = [
   {
     path: 'dashboard-user',
     component: DashboardUser,
-    canActivate: [roleGuard],
+    canActivate: [roleGuard], 
     children: [
       {
         path: 'principal',

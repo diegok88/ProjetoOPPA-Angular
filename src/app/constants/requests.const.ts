@@ -1,19 +1,24 @@
+import { environment } from './environment.const';
+
+const API = environment.apiUrl.replace(/\/+$/, '');
+const endpoint = (path: string): string => `${API}/${path}`;
+
 export const RequestHttp = {
-  auth: 'http://localhost:3000/auth',
-  usuario: 'http://localhost:3000/usuario',
-  alocacao_operacional: 'http://localhost:3000/alocacao',
-  dispensas: 'http://localhost:3000/dispensas',
-  penalidades: 'http://localhost:3000/penalidades',
-  perfil: 'http://localhost:3000/perfil',
-  empresa: 'http://localhost:3000/empresa',
-  setor: 'http://localhost:3000/setores',
-  gestor: 'http://localhost:3000/gestor',
-  competencia_setorial: 'http://localhost:3000/competencia-setorial',
-  competencia_operacional: 'http://localhost:3000/competencia-operacional',
-  falhas: 'http://localhost:3000/falhas',
-  solucoes: 'http://localhost:3000/solucoes',
-  ativos: 'http://localhost:3000/ativo',
-  tag_ativo: 'http://localhost:3000/tag-ativo',
-  auditoria: 'http://localhost:3000/auditoria',
-  gerador_escala: 'http://localhost:3000/gerador-escala',
-};
+  auth: endpoint('auth'),
+  usuario: endpoint('usuario'),
+  alocacao_operacional: endpoint('alocacao'),
+  dispensas: endpoint('dispensas'),
+  penalidades: endpoint('penalidades'),
+  perfil: endpoint('perfil'),
+  empresa: endpoint('empresa'),
+  setor: endpoint('setores'),
+  gestor: endpoint('gestor'),
+  competencia_setorial: endpoint('competencia-setorial'),
+  competencia_operacional: endpoint('competencia-operacional'),
+  falhas: endpoint('falhas'),
+  solucoes: endpoint('solucoes'),
+  ativos: endpoint('ativo'),
+  tag_ativo: endpoint('tag-ativo'),
+  auditoria: endpoint('auditoria'),
+  gerador_escala: endpoint('gerador-escala'),
+} as const;
