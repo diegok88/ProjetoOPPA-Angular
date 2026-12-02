@@ -1,0 +1,30 @@
+<div class="operador-header">
+  <div class="operador-titulos">
+    <h3 class="operador-titulo">
+      {{ operador()?.nome ?? 'Eficiência do Operador' }}
+    </h3>
+    <span class="operador-subtitulo">{{ subtitulo() }}</span>
+  </div>
+
+  <div class="operador-acoes">
+    <button mat-stroked-button (click)="abrirRegistros()" class="botao-eficiencia">
+      <mat-icon fontSet="material-symbols-outlined">table_view</mat-icon>
+      Registros diários
+    </button>
+
+    <button mat-icon-button (click)="voltar()" class="botao-voltar">
+      <mat-icon fontSet="material-symbols-outlined">arrow_circle_left</mat-icon>
+    </button>
+  </div>
+</div>
+
+@if (carregando()) {
+  <div class="operador-vazio">Carregando indicadores...</div>
+} @else if (!consolidado()) {
+  <div class="operador-vazio">
+    <mat-icon fontSet="material-symbols-outlined">hourglass_empty</mat-icon>
+    <span>Nenhum registro consolidado para este operador no período.</span>
+  </div>
+} @else {
+  <app-painel-eficiencia [consolidado]="consolidado()!"></app-painel-eficiencia>
+}

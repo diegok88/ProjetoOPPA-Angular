@@ -1,0 +1,97 @@
+<div class="registros-header">
+  <div class="registros-titulos">
+    <h3 class="registros-titulo">{{ titulo() }}</h3>
+    <span class="registros-subtitulo">
+      {{ registros().length }} lançamentos · soma {{ totalPeriodo() }}
+      @if (nomeOperador()) {
+        · {{ nomeOperador() }}
+      }
+    </span>
+  </div>
+
+  <div class="registros-acoes">
+    <span class="registros-periodo">{{ periodo().rotulo }}</span>
+    <button mat-stroked-button color="accent" (click)="voltar()">
+      <mat-icon fontSet="material-symbols-outlined">arrow_circle_left</mat-icon>
+      Voltar
+    </button>
+  </div>
+</div>
+
+@if (carregando()) {
+  <div class="registros-vazio">Carregando registros...</div>
+} @else if (registros().length === 0) {
+  <div class="registros-vazio">
+    <img class="image-list" src="images/mystery.png" alt="Vazia" />
+    <span class="text-list-empty">Lista Vazia!</span>
+  </div>
+} @else {
+  <div class="registros-tabela">
+    <table mat-table [dataSource]="registros()" class="tabela-lista">
+      <ng-container matColumnDef="codigo">
+        <th mat-header-cell *matHeaderCellDef>Cód.</th>
+        <td mat-cell *matCellDef="let r">{{ r.codigo }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="dia">
+        <th mat-header-cell *matHeaderCellDef>Dia</th>
+        <td mat-cell *matCellDef="let r">{{ r.diaOperacional }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="produzindo">
+        <th mat-header-cell *matHeaderCellDef>Produzindo</th>
+        <td mat-cell *matCellDef="let r">{{ r.eficProduzindo ?? 0 | hms }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="falha">
+        <th mat-header-cell *matHeaderCellDef>Falha</th>
+        <td mat-cell *matCellDef="let r">{{ r.eficFalha ?? 0 | hms }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="parada">
+        <th mat-header-cell *matHeaderCellDef>Parada</th>
+        <td mat-cell *matCellDef="let r">{{ r.eficParada ?? 0 | hms }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="falta">
+        <th mat-header-cell *matHeaderCellDef>Falta</th>
+        <td mat-cell *matCellDef="let r">{{ r.eficFalta ?? 0 }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="atraso">
+        <th mat-header-cell *matHeaderCellDef>Atraso</th>
+        <td mat-cell *matCellDef="let r">{{ r.eficAtraso ?? 0 }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="antecipado">
+        <th mat-header-cell *matHeaderCellDef>Antecipado</th>
+        <td mat-cell *matCellDef="let r">{{ r.eficAntecipado ?? 0 }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="advertencia">
+        <th mat-header-cell *matHeaderCellDef>Advert.</th>
+        <td mat-cell *matCellDef="let r">{{ r.eficAdvertencia ?? 0 }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="suspensao">
+        <th mat-header-cell *matHeaderCellDef>Susp.</th>
+        <td mat-cell *matCellDef="let r">{{ r.eficSuspensao ?? 0 }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="desFalha">
+        <th mat-header-cell *matHeaderCellDef>Descrição Falha</th>
+        <td mat-cell *matCellDef="let r">{{ r.eficErroFalha }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="total">
+        <th mat-header-cell *matHeaderCellDef>Total</th>
+        <td mat-cell *matCellDef="let r" [class.negativo]="totalNegativo(r.eficTotal)">
+          {{ numero(r.eficTotal) }}
+        </td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="colunas"></tr>
+      <tr mat-row *matRowDef="let row; columns: colunas"></tr>
+    </table>
+  </div>
+}

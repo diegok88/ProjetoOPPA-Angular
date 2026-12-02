@@ -1,0 +1,25 @@
+<section class="estado-inicial">
+  @if (imagem(); as src) {
+    <img class="estado-inicial__img" [src]="src" [alt]="imagemAlt()" />
+  } @else {
+    <mat-icon class="estado-inicial__icone" fontSet="material-symbols-outlined">
+      {{ icone() }}
+    </mat-icon>
+  }
+
+  @if (titulo()) {
+    <h2 class="estado-inicial__titulo">{{ titulo() }}</h2>
+  }
+
+  @if (descricao()) {
+    <p class="estado-inicial__descricao">{{ descricao() }}</p>
+  }
+
+  @if (acaoRotulo()) {
+    <button class="estado-inicial__acao" mat-stroked-button type="button" (click)="acao.emit()">
+      {{ acaoRotulo() }}
+    </button>
+  }
+
+  <ng-content />
+</section>

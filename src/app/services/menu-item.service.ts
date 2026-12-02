@@ -154,19 +154,19 @@ export class MenuItemService {
       rotulo: 'Eficiência',
       icone: 'icons/insert_chart.png',
       chave: 'eficiencia',
-      papeis: [ROLES_MAP.ASN1, ROLES_MAP.ADN1],
+      papeis: [ROLES_MAP.ASN1, ROLES_MAP.ADN1, ROLES_MAP.SUP1],
       children: [
         {
           rotulo: 'Monitoração',
           icone: 'icons/bid_landscape.png',
-          caminho: 'eficiencia/monitoracao',
+          caminho: 'estados-ativos',
         },
         {
           rotulo: 'Ativos',
           icone: 'icons/precision_manufacturing.png',
           caminho: 'eficiencia/ativos',
         },
-        { rotulo: 'Operacional', icone: 'icons/speed.png', caminho: 'eficiencia/operacional' },
+        { rotulo: 'Operacional', icone: 'icons/speed.png', caminho: 'eficiencia-operacional' },
       ],
     },
     // Empresa acessado somente pelo assistência e administrador

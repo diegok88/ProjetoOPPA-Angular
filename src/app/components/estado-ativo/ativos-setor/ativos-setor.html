@@ -1,0 +1,119 @@
+<header class="topo">
+  <div class="topo__esquerda">
+    <button
+      class="topo__voltar"
+      type="button"
+      aria-label="Voltar para a tela inicial"
+      (click)="voltar()"
+    >
+      <mat-icon fontSet="material-symbols-outlined">chevron_left</mat-icon>
+    </button>
+
+    <div class="topo__titulos">
+      <p class="topo__eyebrow">Estados dos Ativos</p>
+      <h1 class="topo__titulo">{{ nomeSetor() }}</h1>
+      <span class="topo__conexao" [class.topo__conexao--off]="!conectado()">
+        <i class="dot"></i>
+        {{ conectado() ? 'Tempo real' : 'Reconectando…' }}
+      </span>
+    </div>
+  </div>
+
+  <button class="topo__acao" mat-stroked-button type="button" (click)="atualizar()">
+    <mat-icon fontSet="material-symbols-outlined">refresh</mat-icon>
+    Atualizar
+  </button>
+</header>
+
+@if (aviso(); as texto) {
+  <div class="aviso-conexao" role="status">
+    <span class="aviso-texto">{{ texto }}</span>
+    <button type="button" class="aviso-fechar" (click)="fecharAviso()" aria-label="Fechar aviso">
+      <mat-icon fontSet="material-symbols-outlined">close</mat-icon>
+    </button>
+  </div>
+}
+
+@if (carregando() && !ativos().length) {
+  <div class="grid-ativos">
+    @for (i of [1, 2, 3, 4, 5, 6]; track i) {
+      <div class="skeleton" aria-hidden="true"></div>
+    }
+  </div>
+} @else if (vazio()) {
+  <app-sem-ativos />
+} @else {
+  <section class="kpis">
+    <div class="kpi kpi--total">
+      <span class="kpi__icone" aria-hidden="true">
+        <mat-icon fontSet="material-symbols-outlined">list_alt</mat-icon>
+      </span>
+      <span class="kpi__texto">
+        <span class="kpi__rotulo">Em execução</span>
+        <span class="kpi__valor">{{ totais().total }}</span>
+      </span>
+    </div>
+
+    <div class="kpi kpi--ok">
+      <span class="kpi__icone" aria-hidden="true">
+        <mat-icon fontSet="material-symbols-outlined">check_circle</mat-icon>
+      </span>
+      <span class="kpi__texto">
+        <span class="kpi__rotulo">Produzindo</span>
+        <span class="kpi__valor">{{ totais().produzindo }}</span>
+      </span>
+    </div>
+
+    <div class="kpi kpi--warn">
+      <span class="kpi__icone" aria-hidden="true">
+        <mat-icon fontSet="material-symbols-outlined">pause_circle</mat-icon>
+      </span>
+      <span class="kpi__texto">
+        <span class="kpi__rotulo">Parados</span>
+        <span class="kpi__valor">{{ totais().parado }}</span>
+      </span>
+    </div>
+
+    <div class="kpi kpi--err">
+      <span class="kpi__icone" aria-hidden="true">
+        <mat-icon fontSet="material-symbols-outlined">error</mat-icon>
+      </span>
+      <span class="kpi__texto">
+        <span class="kpi__rotulo">Falhas</span>
+        <span class="kpi__valor">{{ totais().falha }}</span>
+      </span>
+    </div>
+  </section>
+
+  <section class="tempos" aria-label="Tempo acumulado no turno">
+    <p class="tempos__titulo">Tempo acumulado</p>
+    <div class="tempos__linha">
+      <span class="tempo tempo--ok">
+        Produzindo <strong>{{ segundos(contador().produzindo) }}</strong>
+      </span>
+      <span class="tempo tempo--warn">
+        Parado <strong>{{ segundos(contador().parado) }}</strong>
+      </span>
+      <span class="tempo tempo--err">
+        Falha <strong>{{ segundos(contador().falha) }}</strong>
+      </span>
+      <span class="tempo">
+        Total <strong>{{ segundos(contador().total) }}</strong>
+      </span>
+    </div>
+  </section>
+
+  <div class="grid-ativos">
+    @for (ativo of ativos(); track ativo.id) {
+      <app-card-estado-ativo
+        [titulo]="ativo.tagAtivo?.descricao || ativo.tagAtivoId"
+        [subtitulo]="ativo.tagAtivo ? 'Cód. ' + ativo.tagAtivo.codigo : null"
+        [estado]="ativo"
+        [tempo]="tempo(ativo)"
+        [online]="conectado()"
+        [destaque]="selecionadoId() === ativo.tagAtivoId"
+        (escolhido)="abrirDetalhe($event)"
+      />
+    }
+  </div>
+}

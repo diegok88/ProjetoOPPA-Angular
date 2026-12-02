@@ -1,0 +1,48 @@
+<div class="inicial">
+  <img class="inicial__img" src="images/monitoring.png" alt="Monitoramento de ativos" />
+
+  <p class="inicial__titulo">Selecione um setor na lista ao lado</p>
+  <p class="inicial__sub">para acompanhar os ativos em tempo real.</p>
+
+  <div class="inicial__cards">
+    <div class="mini mini--setores">
+      <span class="mini__icone">
+        <mat-icon fontSet="material-symbols-outlined">apartment</mat-icon>
+      </span>
+      <span class="mini__texto">
+        <span class="mini__rotulo">Setores</span>
+        <span class="mini__valor">{{ setores() }}</span>
+      </span>
+    </div>
+
+    <div class="mini mini--ativos">
+      <span class="mini__icone">
+        <mat-icon fontSet="material-symbols-outlined"> precision_manufacturing </mat-icon>
+      </span>
+      <span class="mini__texto">
+        <span class="mini__rotulo">Ativos</span>
+        <span class="mini__valor">{{ ativos() }}</span>
+      </span>
+    </div>
+
+    <div class="mini mini--produzindo">
+      <span class="mini__icone">
+        <mat-icon fontSet="material-symbols-outlined">verified</mat-icon>
+      </span>
+      <span class="mini__texto">
+        <span class="mini__rotulo">Produzindo</span>
+        <span class="mini__valor">{{ produzindo() }}</span>
+      </span>
+    </div>
+
+    <div class="mini mini--falhas">
+      <span class="mini__icone">
+        <mat-icon fontSet="material-symbols-outlined">release_alert</mat-icon>
+      </span>
+      <span class="mini__texto">
+        <span class="mini__rotulo">Falhas</span>
+        <span class="mini__valor">{{ falhas() }}</span>
+      </span>
+    </div>
+  </div>
+</div>

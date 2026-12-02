@@ -11,6 +11,7 @@ import { routes } from './app.routes';
 import { credentialsInterceptor } from './constants/credentials-interceptor.const';
 import { provideNgxMask } from 'ngx-mask';
 import { ErrorInterceptorService } from './services/error-interceptor.service';
+import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
 
 export const appConfig: ApplicationConfig = {
   providers: [

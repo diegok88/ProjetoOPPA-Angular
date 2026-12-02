@@ -1,0 +1,44 @@
+<div class="lista-header">
+  <span>Meus setores</span>
+</div>
+
+@if (carregando()) {
+  <div class="lista-loading">
+    <mat-spinner diameter="42"></mat-spinner>
+  </div>
+} @else if (itens().length) {
+  <nav class="lista">
+    @for (item of itens(); track item.setor.setorId) {
+      <a
+        class="lista-item"
+        [routerLink]="item.rota"
+        [queryParams]="item.query"
+        routerLinkActive="ativo"
+        [class.destacado]="setorAtivo() === item.setor.setorId"
+      >
+        <span class="lista-avatar">{{ item.setor.codigo }}</span>
+
+        <span class="lista-item-texto">{{ item.setor.descricao }}</span>
+
+        <span
+          class="lista-item-meta"
+          [class.negativo]="item.setor.falha > 0"
+          [class.alerta]="item.setor.falha === 0 && item.setor.parado > 0"
+        >
+          {{ item.setor.totalAtivos }}
+        </span>
+      </a>
+    }
+  </nav>
+} @else {
+  <div class="lista-vazio">
+    <img class="image-list" src="images/mystery.png" alt="Vazia" />
+    <span class="text-list-empty">
+      {{ erro() ?? 'Nenhum setor vinculado' }}
+    </span>
+    <button type="button" class="lista-recarregar" (click)="recarregar()">
+      <mat-icon fontSet="material-symbols-outlined">refresh</mat-icon>
+      Recarregar
+    </button>
+  </div>
+}

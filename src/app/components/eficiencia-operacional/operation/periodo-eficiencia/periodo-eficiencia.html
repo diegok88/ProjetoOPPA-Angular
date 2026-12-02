@@ -1,0 +1,31 @@
+<div class="periodo">
+  <mat-icon fontSet="material-symbols-outlined" class="periodo__icone"> calendar_month </mat-icon>
+
+  <mat-form-field
+    appearance="outline"
+    class="periodo__campo periodo__campo--mes"
+    floatLabel="always"
+    subscriptSizing="dynamic"
+  >
+    <mat-label>Mês</mat-label>
+    <mat-select [value]="periodo().mes" (selectionChange)="mudarMes($event.value)">
+      @for (mes of meses; track mes.valor) {
+        <mat-option [value]="mes.valor">{{ mes.nome }}</mat-option>
+      }
+    </mat-select>
+  </mat-form-field>
+
+  <mat-form-field
+    appearance="outline"
+    class="periodo__campo periodo__campo--ano"
+    floatLabel="always"
+    subscriptSizing="dynamic"
+  >
+    <mat-label>Ano</mat-label>
+    <mat-select [value]="periodo().ano" (selectionChange)="mudarAno($event.value)">
+      @for (ano of anos(); track ano) {
+        <mat-option [value]="ano">{{ ano }}</mat-option>
+      }
+    </mat-select>
+  </mat-form-field>
+</div>

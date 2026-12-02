@@ -21,4 +21,6 @@ export const RequestHttp = {
   tag_ativo: endpoint('tag-ativo'),
   auditoria: endpoint('auditoria'),
   gerador_escala: endpoint('gerador-escala'),
+  eficiencia_operacional: endpoint('eficiencia-operacional'),
+  estado_ativo: endpoint('estado-ativo'),
 } as const;

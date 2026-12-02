@@ -1,0 +1,13 @@
+.mat-mdc-select-panel {
+  background: var(--color-secondary) !important;
+
+  .mat-mdc-option {
+    color: var(--color-white) !important;
+    font-size: 0.82rem;
+
+    &:hover,
+    &.mat-mdc-option-active {
+      background: rgba(90, 204, 255, 0.14) !important;
+    }
+  }
+}

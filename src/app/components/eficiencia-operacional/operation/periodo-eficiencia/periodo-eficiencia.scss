@@ -1,0 +1,76 @@
+:host {
+  display: block;
+  flex: 0 0 auto;
+}
+
+.periodo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: nowrap;
+}
+
+.periodo__icone {
+  flex: 0 0 auto;
+  width: 20px;
+  height: 20px;
+  font-size: 20px;
+  color: var(--color-action-01);
+}
+
+.periodo__campo {
+  flex: 0 0 auto;
+  width: 150px;
+
+  /* sobrescreve o width fixo do global e trava a altura */
+  --mat-form-field-container-height: 48px;
+  --mat-form-field-container-vertical-padding: 12px;
+  --mat-select-trigger-text-size: 0.82rem;
+  --mat-form-field-label-text-size: 0.72rem;
+
+  &--ano {
+    width: 104px;
+  }
+
+  ::ng-deep {
+    .mdc-text-field--outlined {
+      width: 100% !important;
+    }
+
+    .mat-mdc-text-field-wrapper {
+      padding: 0 10px;
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .mdc-notched-outline__leading,
+    .mdc-notched-outline__notch,
+    .mdc-notched-outline__trailing {
+      border-color: var(--color-white) !important;
+      border-width: 1.5px;
+    }
+
+    .mat-mdc-select-value,
+    .mat-mdc-select-value-text,
+    .mat-mdc-floating-label,
+    .mdc-floating-label {
+      color: var(--color-white) !important;
+    }
+
+    .mat-mdc-form-field-infix {
+      min-height: 0;
+      padding-top: 4px;
+      padding-bottom: 4px;
+    }
+
+    .mat-mdc-select-arrow-wrapper svg {
+      color: var(--color-action-01) !important;
+      fill: var(--color-action-01) !important;
+    }
+  }
+}
+
+@media (max-width: 640px) {
+  .periodo {
+    flex-wrap: wrap;
+  }
+}

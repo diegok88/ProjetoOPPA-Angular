@@ -1,1 +1,15 @@
-<p>estado-ativo works!</p>
+<div class="estados">
+  <header class="estados__header">
+    <h1 class="estados__titulo">Estados dos Ativos</h1>
+  </header>
+
+  <section class="estados__body">
+    <aside class="estados__aside">
+      <app-list-setores [setorAtivo]="setorId()" />
+    </aside>
+
+    <main class="estados__main">
+      <router-outlet />
+    </main>
+  </section>
+</div>

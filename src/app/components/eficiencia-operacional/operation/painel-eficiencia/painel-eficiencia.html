@@ -1,0 +1,253 @@
+<section class="painel">
+  <article class="card card-total">
+    <h3 class="card-titulo">Eficiência Total</h3>
+    <p class="card-legenda">Score consolidado do período</p>
+    <app-donut-eficiencia
+      [valor]="eficienciaTotalPct()"
+      [tamanho]="112"
+      cor="var(--color-action)"
+      [textoCentral]="eficienciaTotalTexto()"
+    ></app-donut-eficiencia>
+    <span class="card-valor">{{ eficienciaTotalTexto() }}</span> 
+  </article>
+
+  <article class="card card-larga">
+    <h3 class="card-titulo">Eficiência Total Mensal</h3>
+    <p class="card-legenda">Distribuição do tempo apontado no período</p>
+    <div class="card-donuts">
+      <div class="donut-item">
+        <app-donut-eficiencia
+          [valor]="indicadores().eficienciaTotal.produzindo"
+          cor="var(--color-positive)"
+        ></app-donut-eficiencia>
+        <span class="donut-rotulo">Produzindo</span>
+      </div>
+      <div class="donut-item">
+        <app-donut-eficiencia
+          [valor]="indicadores().eficienciaTotal.falha"
+          cor="var(--color-negative)"
+        ></app-donut-eficiencia>
+        <span class="donut-rotulo">Falha</span>
+      </div>
+      <div class="donut-item">
+        <app-donut-eficiencia
+          [valor]="indicadores().eficienciaTotal.parado"
+          cor="var(--color-alert)"
+        ></app-donut-eficiencia>
+        <span class="donut-rotulo">Parado</span>
+      </div>
+    </div>
+  </article>
+
+  <article class="card">
+    <h3 class="card-titulo">Remanejamento</h3>
+    <p class="card-legenda">Base: {{ totalRemanejamento() }} registros</p>
+    <div class="card-donuts">
+      <div class="donut-item">
+        <app-donut-eficiencia
+          [valor]="indicadores().remanejamento.aceito"
+          cor="var(--color-positive)"
+        ></app-donut-eficiencia>
+        <span class="donut-rotulo">Aceitação</span>
+      </div>
+      <div class="donut-item">
+        <app-donut-eficiencia
+          [valor]="indicadores().remanejamento.recusado"
+          cor="var(--color-negative)"
+        ></app-donut-eficiencia>
+        <span class="donut-rotulo">Recusa</span>
+      </div>
+    </div>
+  </article>
+
+  <article class="card card-larga">
+    <h3 class="card-titulo">Controle de Jornada</h3>
+    <p class="card-legenda">{{ indicadores().registrosJornada }} registros no período</p>
+    <div class="card-donuts card-donuts--quatro">
+      <div class="donut-item">
+        <app-donut-eficiencia
+          [valor]="indicadores().jornada.conforme"
+          cor="var(--color-positive)"
+        ></app-donut-eficiencia>
+        <span class="donut-rotulo">Conformes</span>
+        <span class="donut-contagem">{{ indicadores().conformes }}</span>
+      </div>
+      <div class="donut-item">
+        <app-donut-eficiencia
+          [valor]="indicadores().jornada.falta"
+          cor="var(--color-negative)"
+        ></app-donut-eficiencia>
+        <span class="donut-rotulo">Faltas</span>
+        <span class="donut-contagem">{{ indicadores().faltas }}</span>
+      </div>
+      <div class="donut-item">
+        <app-donut-eficiencia
+          [valor]="indicadores().jornada.atraso"
+          cor="var(--color-alert)"
+        ></app-donut-eficiencia>
+        <span class="donut-rotulo">Atrasos</span>
+        <span class="donut-contagem">{{ indicadores().atrasos }}</span>
+      </div>
+      <div class="donut-item">
+        <app-donut-eficiencia
+          [valor]="indicadores().jornada.antecipado"
+          cor="var(--color-yellow)"
+        ></app-donut-eficiencia>
+        <span class="donut-rotulo">Antecipados</span>
+        <span class="donut-contagem">{{ indicadores().antecipados }}</span>
+      </div>
+    </div>
+  </article>
+
+  <article class="card">
+    <h3 class="card-titulo">Acertividade na Descrição de Falhas</h3>
+    <p class="card-legenda">{{ indicadores().totalOcorrencias }} ocorrências</p>
+    <div class="card-donuts">
+      <div class="donut-item">
+        <app-donut-eficiencia
+          [valor]="indicadores().acertividade.acerto"
+          cor="var(--color-positive)"
+        ></app-donut-eficiencia>
+        <span class="donut-rotulo">Acerto</span>
+      </div>
+      <div class="donut-item">
+        <app-donut-eficiencia
+          [valor]="indicadores().acertividade.erro"
+          cor="var(--color-negative)"
+        ></app-donut-eficiencia>
+        <span class="donut-rotulo">Erro</span>
+      </div>
+    </div>
+  </article>
+
+  <article class="card card-larga">
+    <h3 class="card-titulo">Solucionamento de Falhas</h3>
+    <p class="card-legenda">
+      {{ indicadores().ocorrenciasSolucionadas }} ocorrências solucionadas — por responsável
+    </p>
+    <div class="card-donuts">
+      <div class="donut-item">
+        <app-donut-eficiencia
+          [valor]="indicadores().solucionamento.manutencao"
+          cor="var(--color-positive)"
+        ></app-donut-eficiencia>
+        <span class="donut-rotulo">Manutenção</span>
+        <span class="donut-contagem">{{ indicadores().resolvidasManutencao }}</span>
+      </div>
+      <div class="donut-item">
+        <app-donut-eficiencia
+          [valor]="indicadores().solucionamento.supervisor"
+          cor="var(--color-alert)"
+        ></app-donut-eficiencia>
+        <span class="donut-rotulo">Supervisão</span>
+        <span class="donut-contagem">{{ indicadores().resolvidasSupervisor }}</span>
+      </div>
+      <div class="donut-item">
+        <app-donut-eficiencia
+          [valor]="indicadores().solucionamento.operador"
+          cor="var(--color-action)"
+        ></app-donut-eficiencia>
+        <span class="donut-rotulo">Operação</span>
+        <span class="donut-contagem">{{ indicadores().resolvidasOperador }}</span>
+      </div>
+    </div>
+  </article>
+
+  <article class="card card-larga">
+    <h3 class="card-titulo">Causas de Falhas</h3>
+    <p class="card-legenda">Origem registrada da falha</p>
+    <div class="card-donuts">
+      <div class="donut-item">
+        <app-donut-eficiencia
+          [valor]="indicadores().causas.manutencao"
+          cor="var(--color-positive)"
+        ></app-donut-eficiencia>
+        <span class="donut-rotulo">Manutenção</span>
+      </div>
+      <div class="donut-item">
+        <app-donut-eficiencia
+          [valor]="indicadores().causas.operacional"
+          cor="var(--color-negative)"
+        ></app-donut-eficiencia>
+        <span class="donut-rotulo">Operacional</span>
+      </div>
+      <div class="donut-item">
+        <app-donut-eficiencia
+          [valor]="indicadores().causas.qualidade"
+          cor="var(--color-yellow)"
+        ></app-donut-eficiencia>
+        <span class="donut-rotulo">Qualidade</span>
+      </div>
+    </div>
+  </article>
+
+  <article class="card">
+    <h3 class="card-titulo">Penalidades</h3>
+    <p class="card-legenda">{{ indicadores().penalidadesTotal }} aplicadas no período</p>
+    <div class="card-donuts card-donuts--quatro">
+      <div class="donut-item">
+        <app-donut-eficiencia
+          [valor]="indicadores().penalidades.advertencia"
+          cor="var(--color-yellow)"
+          [textoCentral]="indicadores().advertencia.toString()"
+        ></app-donut-eficiencia>
+        <span class="donut-rotulo">Advertência</span>
+      </div>
+      <div class="donut-item">
+        <app-donut-eficiencia
+          [valor]="indicadores().penalidades.suspensao"
+          cor="var(--color-negative)"
+          [textoCentral]="indicadores().suspensao.toString()"
+        ></app-donut-eficiencia>
+        <span class="donut-rotulo">Suspensão</span>
+      </div>
+      <div class="donut-item">
+        <app-donut-eficiencia
+          [valor]="indicadores().penalidades.orientacao"
+          cor="var(--color-action)"
+          [textoCentral]="indicadores().orientacao.toString()"
+        ></app-donut-eficiencia>
+        <span class="donut-rotulo">Orientação</span>
+      </div>
+    </div>
+  </article>
+
+  <article class="card card-numero">
+    <h3 class="card-titulo">Experiência Profissional</h3>
+    <p class="card-legenda">Tempo médio de empresa em anos</p>
+    <app-donut-eficiencia
+      [valor]="indicadores().experiencia"
+      [tamanho]="110"
+      cor="var(--color-action)"
+      [textoCentral]="indicadores().experiencia.toString()"
+    ></app-donut-eficiencia>
+  </article>
+
+  <article class="card card-numero">
+    <h3 class="card-titulo">Competência Operacional</h3>
+    <p class="card-legenda">Média dos operadores</p>
+    <div class="card-estrelas">
+      @for (estado of estrelas(); track $index) {
+        <mat-icon fontSet="material-symbols-outlined" [class]="'estrela ' + estado">
+          {{ estado === 'vazia' ? 'star_border' : 'star' }}
+        </mat-icon>
+      }
+    </div>
+    <span class="card-valor">{{ indicadores().competencia }}</span>
+  </article>
+
+  <article class="card card-numero">
+    <h3 class="card-titulo">Tempos Médios</h3>
+    <p class="card-legenda">Média por registro</p>
+    <div class="card-tempos">
+      <div class="tempo-item">
+        <span class="tempo-valor">{{ minutos(indicadores().tempoAtividadeMedio) }}</span>
+        <span class="tempo-rotulo">Execução da Atividade</span>
+      </div>
+      <div class="tempo-item">
+        <span class="tempo-valor">{{ minutos(indicadores().tempoFalhaMedio) }}</span>
+        <span class="tempo-rotulo">Registrar Falha</span>
+      </div>
+    </div>
+  </article>
+</section>

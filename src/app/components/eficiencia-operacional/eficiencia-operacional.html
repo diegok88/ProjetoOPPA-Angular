@@ -1,0 +1,26 @@
+<div class="eficiencia">
+  <div class="eficiencia__header">
+    <h2 class="eficiencia__titulo">Eficiência Operacional</h2>
+    <app-periodo-eficiencia></app-periodo-eficiencia>
+  </div>
+
+  <div class="eficiencia__body">
+    <div class="eficiencia__aside">
+      @if (temGestor()) {
+        <app-list-operadores-eficiencia [gestorId]="gestorId()"></app-list-operadores-eficiencia>
+      } @else {
+        <p class="eficiencia__aviso">Resolvendo gestor...</p>
+      }
+    </div>
+
+    <div class="eficiencia__main">
+      @if (temGestor()) {
+        <router-outlet></router-outlet>
+      } @else {
+        <p class="eficiencia__aviso">
+          Não foi possível identificar o gestor logado. Volte ao menu e abra Eficiência novamente.
+        </p>
+      }
+    </div>
+  </div>
+</div>

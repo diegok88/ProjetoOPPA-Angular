@@ -1,0 +1,24 @@
+<div class="resumo-header">
+  <div class="resumo-titulos">
+    <h3 class="resumo-titulo">Eficiência Geral da Equipe</h3>
+    <span class="resumo-subtitulo">{{ subtitulo() }}</span>
+  </div>
+
+  <div class="resumo-acoes">
+    <button mat-stroked-button (click)="abrirRegistros()" class="botao-eficiencia">
+      <mat-icon fontSet="material-symbols-outlined">table_view</mat-icon>
+      Registros de eficiência
+    </button>
+  </div>
+</div>
+
+@if (carregando()) {
+  <div class="resumo-vazio">Carregando indicadores...</div>
+} @else if (!total()) {
+  <div class="resumo-vazio">
+    <mat-icon fontSet="material-symbols-outlined">error</mat-icon>
+    <span>Não foi possível carregar o consolidado do período.</span>
+  </div>
+} @else {
+  <app-painel-eficiencia [consolidado]="total()!"></app-painel-eficiencia>
+}

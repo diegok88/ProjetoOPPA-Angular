@@ -1,0 +1,59 @@
+<div class="lista-header">
+  <span>Operadores</span>
+  <span class="lista-resumo">
+    {{ resumo().operadores }} · {{ resumo().comRegistro }} c/ registro
+  </span>
+</div>
+
+<div class="lista-busca">
+  <mat-icon fontSet="material-symbols-outlined">search</mat-icon>
+  <input
+    type="text"
+    placeholder="Buscar por nome ou crachá"
+    [value]="busca()"
+    (input)="filtrar($event)"
+  />
+</div>
+
+@if (carregando()) {
+  <div class="lista-loading">
+    <mat-spinner diameter="42"></mat-spinner>
+  </div>
+} @else if (filtrados().length) {
+  <nav class="lista">
+    <a
+      class="lista-item geral"
+      [routerLink]="['/dashboard-user/eficiencia-operacional/gestor', gestorId()]"
+      routerLinkActive="ativo"
+      [routerLinkActiveOptions]="{ exact: true }"
+    >
+      <mat-icon fontSet="material-symbols-outlined">insights</mat-icon>
+      <span class="lista-item-texto">Eficiência da equipe</span>
+      <span class="lista-item-meta">{{ resumo().media }}</span>
+    </a>
+
+    @for (operador of filtrados(); track operador.operadorId) {
+      <a
+        class="lista-item"
+        [routerLink]="[
+          '/dashboard-user/eficiencia-operacional/gestor',
+          gestorId(),
+          'operador',
+          operador.operadorId
+        ]"
+        routerLinkActive="ativo"
+      >
+        <span class="lista-avatar">{{ operador.cracha ?? '?' }}</span>
+        <span class="lista-item-texto">{{ operador.nome ?? 'Sem nome' }}</span>
+        <span class="lista-item-meta" [class.negativo]="operador.eficTotalSoma < 0">
+          {{ ordem(operador) }}
+        </span>
+      </a>
+    }
+  </nav>
+} @else {
+  <div class="lista-vazio">
+    <img class="image-list" src="images/mystery.png" alt="Vazia" />
+    <span class="text-list-empty">Lista Vazia!</span>
+  </div>
+}

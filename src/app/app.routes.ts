@@ -4,6 +4,7 @@ import { AccessDenied } from './modules/access-denied/access-denied';
 import { DashboardUser } from './modules/dashboard-user/dashboard-user';
 import { LoginUser } from './modules/login-user/login-user';
 import { ROLES_MAP } from './constants/role-map.const';
+import { eficienciaGestorGuard } from './components/eficiencia-operacional/anexos/eficiencia-gestor.guard';
 
 export const routes: Routes = [
   {
@@ -13,7 +14,7 @@ export const routes: Routes = [
   {
     path: 'dashboard-user',
     component: DashboardUser,
-    canActivate: [roleGuard], 
+    canActivate: [roleGuard],
     children: [
       {
         path: 'principal',
@@ -148,7 +149,60 @@ export const routes: Routes = [
         canActivate: [roleGuard],
         data: { roles: [ROLES_MAP.ASN1, ROLES_MAP.ADN1] },
       },
-
+      // EFICIÊNCIA
+      {
+        path: 'eficiencia-operacional',
+        canActivate: [roleGuard, eficienciaGestorGuard],
+        data: { roles: [ROLES_MAP.ASN1, ROLES_MAP.GER1, ROLES_MAP.SUP1] },
+        children: [
+          {
+            path: 'gestor/:gestorId',
+            loadComponent: () =>
+              import('./components/eficiencia-operacional/eficiencia-operacional').then(
+                (e) => e.EficienciaOperacional,
+              ),
+            canActivate: [roleGuard],
+            data: { roles: [ROLES_MAP.ASN1, ROLES_MAP.GER1, ROLES_MAP.SUP1] },
+            children: [
+              {
+                path: '',
+                loadComponent: () =>
+                  import(
+                    './components/eficiencia-operacional/operation/resumo-eficiencia/resumo-eficiencia'
+                  ).then((r) => r.ResumoEficiencia),
+              },
+              {
+                path: 'operador/:operadorId',
+                loadComponent: () =>
+                  import(
+                    './components/eficiencia-operacional/operation/operador-eficiencia/operador-eficiencia'
+                  ).then((o) => o.OperadorEficiencia),
+              },
+              {
+                path: 'operador/:operadorId/registros',
+                loadComponent: () =>
+                  import(
+                    './components/eficiencia-operacional/operation/registros-eficiencia-operador/registros-eficiencia-operador'
+                  ).then((r) => r.RegistrosEficienciaOperador),
+              },
+              {
+                path: 'registros',
+                loadComponent: () =>
+                  import(
+                    './components/eficiencia-operacional/operation/registros-eficiencia/registros-eficiencia'
+                  ).then((r) => r.RegistrosEficiencia),
+              },
+            ],
+          },
+        ],
+      },
+      {
+        path: 'estados-ativos',
+        loadChildren: () =>
+          import('./components/estado-ativo/anexos/estado-ativo.routes').then(
+            (m) => m.ESTADO_ATIVO_ROUTES,
+          ),
+      },
       //  USUÁRIOS
       {
         path: 'informacoes',
