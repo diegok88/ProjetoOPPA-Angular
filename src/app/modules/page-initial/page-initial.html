@@ -1,0 +1,386 @@
+<header class="site-header">
+  <div class="header-inner">
+    <a
+      href="#inicio"
+      aria-label="OPPA, início"
+      class="logo-wrap logo-h"
+      (click)="irPara('inicio', $event)"
+    >
+      <img src="images/logoOPPA-4.png" alt="OPPA, Operational Process Performance Analyzer" />
+    </a>
+
+    <nav aria-label="Navegação principal">
+      <ul class="nav-links">
+        <li><a href="#inicio" (click)="irPara('inicio', $event)">Início</a></li>
+        <li><a href="#problema" (click)="irPara('problema', $event)">O Sistema</a></li>
+        <li>
+          <a href="#como-funciona" (click)="irPara('como-funciona', $event)">Como Funciona</a>
+        </li>
+        <li><a href="#indicadores" (click)="irPara('indicadores', $event)">Indicadores</a></li>
+        <li><a href="#contato" (click)="irPara('contato', $event)">Contato</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a class="btn-primary btn-small" routerLink="/login-user">
+        <span class="material-symbols-outlined" aria-hidden="true">person_pin</span>
+        Entrar no sistema
+      </a>
+      <button
+        class="menu-toggle"
+        type="button"
+        [attr.aria-label]="menuAberto() ? 'Fechar menu' : 'Abrir menu'"
+        [attr.aria-expanded]="menuAberto()"
+        aria-controls="mobileMenu"
+        (click)="alternarMenu()"
+      >
+        <span class="material-symbols-outlined" aria-hidden="true">
+          {{ menuAberto() ? 'close' : 'menu' }}
+        </span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu" [class.open]="menuAberto()">
+  <ul>
+    <li><a href="#inicio" (click)="irParaComMenu('inicio', $event)">Início</a></li>
+    <li><a href="#problema" (click)="irParaComMenu('problema', $event)">O Sistema</a></li>
+    <li>
+      <a href="#como-funciona" (click)="irParaComMenu('como-funciona', $event)">Como Funciona</a>
+    </li>
+    <li><a href="#indicadores" (click)="irParaComMenu('indicadores', $event)">Indicadores</a></li>
+    <li><a href="#contato" (click)="irParaComMenu('contato', $event)">Contato</a></li>
+  </ul>
+</div>
+
+<main>
+  <section class="hero" id="inicio">
+    <div class="wrap hero-grid">
+      <div class="reveal">
+        <span class="eyebrow-pill">
+          <span class="material-symbols-outlined" aria-hidden="true">bolt</span>
+          Indústria 4.0 acessível
+        </span>
+        <h1>Eficiência operacional que se mede, não se estima.</h1>
+        <p class="lead">
+          O OPPA lê o sinal elétrico da sinaleira da máquina, registra cada período de produção,
+          parada e falha e vincula esse tempo ao operador que estava no ativo, em tempo real, sem
+          apontamento manual.
+        </p>
+        <div class="hero-cta">
+          <a href="#como-funciona" class="btn-primary" (click)="irPara('como-funciona', $event)">
+            <span class="material-symbols-outlined" aria-hidden="true">insights</span>
+            Conhecer o sistema
+          </a>
+          <a href="#como-funciona" class="btn-outline" (click)="irPara('como-funciona', $event)">
+            <span class="material-symbols-outlined" aria-hidden="true">sensors</span>
+            Ver comunicação com o ESP32
+          </a>
+        </div>
+      </div>
+      <div class="reveal">
+        <div class="photo-card">
+          <div class="photo-wrap">
+            <img
+              class="foto-hero"
+              [src]="imagemHero"
+              alt="Operadora de capacete azul operando o painel de controle de máquinas em galpão industrial"
+            />
+          </div>
+          <span class="hero-badge-top">
+            <span class="material-symbols-outlined" aria-hidden="true">sensors</span>
+            ESP32 online
+          </span>
+          <div class="glass-card">
+            <div>
+              <div class="glass-status">
+                <span class="pulse-dot" aria-hidden="true"></span>
+                PRODUZINDO
+              </div>
+              <div class="timer" aria-live="off">{{ cronometro() }}</div>
+              <small class="tag-ativo">EM11</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="metrics" aria-label="Indicadores do sistema">
+    <div class="wrap grid-4">
+      @for (m of metricas; track m.titulo) {
+        <div class="card metric reveal">
+          <span class="material-symbols-outlined" aria-hidden="true">{{ m.icone }}</span>
+          <strong>{{ m.titulo }}</strong>
+          <span class="caption">{{ m.texto }}</span>
+        </div>
+      }
+    </div>
+  </section>
+
+  <section class="block alt" id="problema">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow-pill">O problema</span>
+        <h2>O desperdício existe, mas não aparece</h2>
+        <p>
+          As perdas de uma linha de produção acontecem em minutos que ninguém registra. Sem
+          registro, o problema segue invisível até virar custo.
+        </p>
+      </div>
+      <div class="grid-3">
+        @for (p of problemas; track p.titulo) {
+          <article class="card reveal">
+            <span class="icon-tile" [class]="p.tom">
+              <span class="material-symbols-outlined" aria-hidden="true">{{ p.icone }}</span>
+            </span>
+            <h3>{{ p.titulo }}</h3>
+            <p>{{ p.texto }}</p>
+          </article>
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="como-funciona">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow-pill">Como funciona</span>
+        <h2>Da sinaleira ao painel em quatro etapas</h2>
+        <p>
+          Cada etapa é simples e verificável. O caminho completo do sinal até a tela do gestor leva
+          menos de um segundo.
+        </p>
+      </div>
+      <div class="flow">
+        @for (e of etapas; track e.titulo; let i = $index) {
+          <div class="step card reveal">
+            <span class="step-num">{{ i + 1 }}</span>
+            <span class="icon-tile" [class]="e.tom">
+              <span class="material-symbols-outlined" aria-hidden="true">{{ e.icone }}</span>
+            </span>
+            <h3>{{ e.titulo }}</h3>
+            <p>{{ e.texto }}</p>
+            @if (i < etapas.length - 1) {
+              <span class="step-arrow" aria-hidden="true">
+                <span class="material-symbols-outlined">arrow_forward</span>
+              </span>
+            }
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="block alt" id="indicadores">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow-pill">Indicadores</span>
+        <h2>Dois números que mostram o que realmente aconteceu</h2>
+        <p>
+          Disponibilidade mede o ativo. Eficiência mede o operador. Os cálculos rodam no servidor e
+          alimentam o painel.
+        </p>
+      </div>
+      <div class="grid-2">
+        <article class="card reveal">
+          <span class="icon-tile tone-blue">
+            <span class="material-symbols-outlined" aria-hidden="true">timer</span>
+          </span>
+          <h3>Disponibilidade do ativo</h3>
+          <p>
+            Mostra quanto do tempo previsto a máquina realmente passou produzindo. Todo o período em
+            que ela ficou parada ou em falha reduz esse número, então o indicador é a leitura direta
+            de quanto o ativo rendeu no turno.
+          </p>
+          @for (d of disponibilidade; track d.nome) {
+            <div class="bar-row">
+              <div class="bar-label">
+                <span>{{ d.nome }}</span
+                ><span>{{ d.valor }}%</span>
+              </div>
+              <div class="bar-track">
+                <div class="bar-fill" [style.width.%]="d.valor" [style.background]="d.cor"></div>
+              </div>
+            </div>
+          }
+          <span class="demo-note">
+            <span class="material-symbols-outlined" aria-hidden="true" style="font-size: 16px"
+              >info</span
+            >
+            dados de demonstração
+          </span>
+        </article>
+        <article class="card reveal">
+          <span class="icon-tile tone-green">
+            <span class="material-symbols-outlined" aria-hidden="true">engineering</span>
+          </span>
+          <h3>Eficiência do operador</h3>
+          <p>
+            Reúne o resultado dos ativos que a pessoa operou no dia e acrescenta os indicadores
+            comportamentais: pontualidade, assiduidade, tempo de resposta a falhas e tempo de casa.
+            O peso de cada um é definido pela empresa e pelo ativo.
+          </p>
+          @for (o of eficienciaOperador; track o.nome) {
+            <div class="bar-row">
+              <div class="bar-label">
+                <span>{{ o.nome }}</span
+                ><span>{{ o.valor }}%</span>
+              </div>
+              <div class="bar-track">
+                <div class="bar-fill" [style.width.%]="o.largura" [style.background]="o.cor"></div>
+              </div>
+            </div>
+          }
+          <p class="caption">
+            O resultado pode ficar acima de 100% ou negativo. Isso é válido e reflete o peso dos
+            indicadores comportamentais, não é erro.
+          </p>
+          <span class="demo-note">
+            <span class="material-symbols-outlined" aria-hidden="true" style="font-size: 16px"
+              >info</span
+            >
+            dados de demonstração
+          </span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="perfis">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow-pill">Perfis de acesso</span>
+        <h2>Cada pessoa vê o que precisa para decidir</h2>
+        <p>Três perfis organizam o acesso ao sistema, do chão de fábrica à diretoria.</p>
+      </div>
+      <div class="grid-3">
+        @for (p of perfis; track p.titulo) {
+          <article class="card reveal">
+            <span class="icon-tile" [class]="p.tom">
+              <span class="material-symbols-outlined" aria-hidden="true">{{ p.icone }}</span>
+            </span>
+            <h3>{{ p.titulo }}</h3>
+            <p>{{ p.texto }}</p>
+            <ul class="profile-list">
+              @for (item of p.itens; track item) {
+                <li>
+                  <span class="material-symbols-outlined" aria-hidden="true">check_circle</span>
+                  {{ item }}
+                </li>
+              }
+            </ul>
+          </article>
+        }
+      </div>
+      <div class="reinforce reveal destaque">
+        <span class="material-symbols-outlined tone-green" aria-hidden="true">trending_up</span>
+        <span>
+          O objetivo é o mesmo nos três níveis: melhorar a eficiência da produção. Cada perfil vê a
+          informação no nível necessário para agir sobre ela.
+        </span>
+      </div>
+      <p class="reveal reinforce">
+        A restrição na interface é conveniência de navegação; a restrição efetiva está no servidor.
+      </p>
+    </div>
+  </section>
+
+  <section class="block alt" id="chao-de-fabrica">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow-pill">No chão de fábrica</span>
+        <h2>Feito para quem está no chão de fábrica</h2>
+        <p>O sistema não pede mais tempo do operador. Ele registra o que já acontece na máquina.</p>
+      </div>
+      <div class="grid-3">
+        @for (c of chaoFabrica; track $index) {
+          <figure class="field-card reveal">
+            <div class="photo-wrap">
+              <img [src]="c.src" [alt]="c.alt" loading="lazy" />
+              <figcaption class="field-caption">
+                <p>{{ c.fala }}</p>
+                <small>{{ c.credito }}</small>
+              </figcaption>
+            </div>
+          </figure>
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="stack">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow-pill">Stack e viabilidade</span>
+        <h2>Tecnologia aberta, custo de hardware baixo</h2>
+        <p>Componentes amplamente documentados e fáceis de substituir.</p>
+      </div>
+      <div class="chips reveal">
+        @for (s of stack; track s) {
+          <span class="chip">{{ s }}</span>
+        }
+      </div>
+      <p class="stack-note reveal">
+        Não substitui o supervisório existente: atua na lacuna que ele não cobre, a relação entre a
+        máquina e quem a opera.
+      </p>
+    </div>
+  </section>
+
+  <section class="block" id="contato">
+    <div class="wrap">
+      <div class="cta-card reveal">
+        <span class="eyebrow-pill">Próximo passo</span>
+        <h2>Transforme tempo parado em decisão.</h2>
+        <div class="hero-cta">
+          <a
+            href="#contato"
+            class="btn-primary"
+            (click)="avisar('Solicitação de demonstração registrada')"
+          >
+            <span class="material-symbols-outlined" aria-hidden="true">insights</span>
+            Solicitar demonstração
+          </a>
+          <a href="#como-funciona" class="btn-outline" (click)="irPara('como-funciona', $event)">
+            <span class="material-symbols-outlined" aria-hidden="true">sensors</span>
+            Ver comunicação com o ESP32
+          </a>
+        </div>
+        <p class="caption">Resposta do time em até um dia útil.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-center">
+    <div class="logo-v">
+      <img src="images/logoOPPA-4.png" alt="OPPA, Operational Process Performance Analyzer" />
+    </div>
+    <p>
+      Projeto de Conclusão de Curso · Engenharia de Software · Faculdade Assis Gurgacz (FAG) ·
+      Toledo, PR · 2026
+    </p>
+    <p>Autor: <strong>Diego Davi Kotz</strong></p>
+    <ul class="footer-links">
+      <li><a href="#inicio" (click)="irPara('inicio', $event)">Início</a></li>
+      <li><a href="#problema" (click)="irPara('problema', $event)">O Sistema</a></li>
+      <li><a href="#como-funciona" (click)="irPara('como-funciona', $event)">Como Funciona</a></li>
+      <li><a href="#indicadores" (click)="irPara('indicadores', $event)">Indicadores</a></li>
+      <li><a href="#contato" (click)="irPara('contato', $event)">Contato</a></li>
+    </ul>
+    <div class="footer-bottom">
+      © 2026 OPPA, Operational Process Performance Analyzer. Todos os direitos reservados.
+    </div>
+  </div>
+</footer>
+
+<div class="toaster" aria-live="polite">
+  @for (t of toasts(); track t.id) {
+    <div class="toast" [attr.data-type]="t.tipo" role="status">
+      <div class="toast-content">{{ t.mensagem }}</div>
+    </div>
+  }
+</div>

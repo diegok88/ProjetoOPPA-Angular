@@ -5,8 +5,13 @@ import { DashboardUser } from './modules/dashboard-user/dashboard-user';
 import { LoginUser } from './modules/login-user/login-user';
 import { ROLES_MAP } from './constants/role-map.const';
 import { eficienciaGestorGuard } from './components/eficiencia-operacional/anexos/eficiencia-gestor.guard';
+import { PageInitial } from './modules/page-initial/page-initial';
 
 export const routes: Routes = [
+  {
+    path: 'page-initial',
+    component: PageInitial,
+  },
   {
     path: 'login-user',
     component: LoginUser,
@@ -236,6 +241,6 @@ export const routes: Routes = [
     path: 'access-denied',
     component: AccessDenied,
   },
-  { path: '', redirectTo: '/login-user', pathMatch: 'full' },
-  { path: '**', redirectTo: '/login-user' },
+  { path: '', redirectTo: '/page-initial', pathMatch: 'full' },
+  { path: '**', redirectTo: '/page-initial' },
 ];

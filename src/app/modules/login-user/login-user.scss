@@ -1,17 +1,32 @@
 // MAIN
-.container-login {
-  width: 70%;
-  height: 90%;
-  box-sizing: border-box;
+.container-default {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+
+main {
+  flex: 1 1 auto;
+  min-height: 0;
 
   display: flex;
   align-items: center;
   justify-content: center;
 
-  border: 2px solid var(--color-white);
-  border-radius: 10px;
+  padding: clamp(12px, 2.5vh, 24px);
 
-  background-color: var(--color-secondary);
+  // Se a tela for menor que o conteudo, rola em vez de cortar.
+  overflow-y: auto;
+}
+
+.container-login {
+  width: min(100%, 405px);
+  box-sizing: border-box;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(10px, 2vh, 22px);
 }
 
 .container-login-logo,
@@ -23,51 +38,92 @@
   align-items: center;
 }
 
+.container-login-button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
 .container-login-logo {
-  width: 50%;
+  width: 100%;
+
   .logo {
-    width: 250px;
+    // vh mantem o logo proporcional a altura real da tela
+    width: clamp(130px, 18vh, 210px);
+    height: auto;
   }
 }
 
 .container-login-form {
-  width: 50%;
+  width: 100%;
 
   flex-direction: column;
-  gap: 10px;
-
-  border-left: 2px solid var(--color-white);
+  align-items: stretch;
+  gap: clamp(8px, 1.4vh, 16px);
 
   h2 {
+    margin: 0;
+    text-align: center;
+    font-size: clamp(1.15rem, 2.6vh, 1.5rem);
     color: var(--color-white);
   }
 }
 
 .group-login-form {
+  width: 100%;
+
   flex-direction: column;
+  align-items: stretch;
+  gap: clamp(2px, 0.8vh, 10px);
+
+  mat-form-field {
+    width: 100%;
+  }
 }
 
 .container-login-button {
-  gap: 20px;
+  width: 100%;
+
+  // Lado a lado economiza uma linha inteira de altura.
+  flex-direction: row;
+  align-items: stretch;
+  gap: 12px;
+
+  button {
+    flex: 1 1 0;
+    min-width: 0;
+  }
 }
 
 // FOOTER
+footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space space-between;
+  align-items: center;
+  gap: 6px 20px;
+
+  padding: clamp(8px, 1.6vh, 18px) 20px;
+}
+
 .separate {
   display: flex;
   align-items: center;
-  margin: var(--margin-default);
+  margin: 0;
 }
 
 .texto-footer {
+  margin: 0 0 0 6px;
   color: var(--color-white);
-  font-size: 1em;
+  font-size: clamp(0.72rem, 1.5vh, 0.9rem);
 }
 
 .icon-social {
-  margin-left: var(--margin-default);
-  width: 24px;
+  margin-left: 10px;
+  width: clamp(18px, 2.4vh, 24px);
   cursor: pointer;
 }
+
 .icon-brand {
   margin-right: 4px;
   width: 16px;

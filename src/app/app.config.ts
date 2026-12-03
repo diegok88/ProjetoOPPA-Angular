@@ -1,5 +1,5 @@
 import { ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/core';
-import { provideRouter } from '@angular/router';
+import { provideRouter, withInMemoryScrolling, withRouterConfig } from '@angular/router';
 
 import {
   HTTP_INTERCEPTORS,
@@ -11,12 +11,18 @@ import { routes } from './app.routes';
 import { credentialsInterceptor } from './constants/credentials-interceptor.const';
 import { provideNgxMask } from 'ngx-mask';
 import { ErrorInterceptorService } from './services/error-interceptor.service';
-import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
 
 export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
-    provideRouter(routes),
+    provideRouter(
+      routes,
+      withInMemoryScrolling({
+        anchorScrolling: 'enabled',
+        scrollPositionRestoration: 'enabled',
+      }),
+      withRouterConfig({ onSameUrlNavigation: 'reload' }),
+    ),
     provideHttpClient(withInterceptors([credentialsInterceptor]), withInterceptorsFromDi()),
     { provide: HTTP_INTERCEPTORS, useClass: ErrorInterceptorService, multi: true },
     /* CONFIGURAÇÃO QUE PERMITE */

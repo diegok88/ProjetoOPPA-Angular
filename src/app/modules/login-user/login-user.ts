@@ -1,6 +1,6 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { LoginData } from '../../interfaces/login-data.interface';
 import { AuthService } from '../../services/auth.service';
 import { MatButtonModule } from '@angular/material/button';
@@ -109,7 +109,6 @@ export class LoginUser {
         this.resetForm();
       },
     });
-    console.log('Login com: ', this.loginModel());
   }
 
   private resetForm(): void {
@@ -118,5 +117,9 @@ export class LoginUser {
     this.passwordTouched.set(false);
     this.enterpriceTouched.set(false);
     this.formSubmitted.set(false);
+  }
+
+  irParaLogin(): void {
+    this.router.navigate(['/page-initial']);
   }
 }

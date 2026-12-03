@@ -3,10 +3,10 @@
   <main>
     <section class="container-login">
       <section class="container-login-logo">
-        <img class="logo" src="images/logoOPPA-2.png" alt="logo" />
+        <img class="logo" src="images/logoOPPA-3.png" alt="logo" />
       </section>
       <form class="container-login-form" (ngSubmit)="onSubmit($event)">
-        <h2>Login</h2>
+        <h2>Acesse sua conta</h2>
         <div class="group-login-form">
           <mat-form-field appearance="outline">
             <mat-label>Crachá</mat-label>
@@ -100,7 +100,7 @@
           <button matButton="outlined" class="btn-enter" type="submit" [disabled]="formSubmitted()">
             Entrar
           </button>
-          <button matButton="outlined" type="button">Pagina Inicial</button>
+          <button matButton="outlined" (click)="irParaLogin()" type="button">Pagina Inicial</button>
         </div>
       </form>
     </section>
